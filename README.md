@@ -1,13 +1,13 @@
-# 🌌 Jeevan Reddy T — Software Development Engineer Portfolio & Resume
+#  Jeevan Reddy T — Software Development Engineer Portfolio & Resume
 
 A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) portfolio** paired with a **clean 1-page SDE resume** (`resume.html` + `resume/Jeevan_Reddy_T_Resume.pdf` + Overleaf `.tex` source).
 
-🌐 **Live Site:** https://jeevan1978.github.io/portfolio/  
-📄 **Resume View:** https://jeevan1978.github.io/portfolio/resume.html
+ **Live Site:** https://jeevan1978.github.io/portfolio/  
+ **Resume View:** https://jeevan1978.github.io/portfolio/resume.html
 
 ---
 
-## ✨ Highlights
+##  Highlights
 
 - **Real-Time 3D Multiverse Space Flight (`Three.js` + 2D Fallback):** Scroll-driven Z-axis camera travel through starfields, shifting dimensional nebulae, and spinning sacred-geometry astral portals—with **Auto-Pilot Cosmic Tour** and **Hyper-Warp** modes.
 - **SDE-Focused GitHub Project Showcase:**
@@ -23,7 +23,7 @@ A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) p
 
 ---
 
-## 🛠 Running Locally
+##  Running Locally
 
 ### Static Preview
 Open `index.html` directly or serve via any static server.
