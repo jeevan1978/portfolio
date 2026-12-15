@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeevan Reddy T — SDE Resume (ATS-Optimized)</title>
+  <title>Jeevan Reddy T — Software Development Engineer Resume</title>
   <style>
     /* Screen-only control bar */
     .no-print-bar {
@@ -27,10 +27,10 @@
       gap: 12px;
       font-size: 13px;
     }
-    .ats-badge {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+    .role-badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
@@ -81,7 +81,7 @@
         min-height: 11in;
         margin: 28px auto;
         background: #ffffff;
-        padding: 0.42in 0.5in;
+        padding: 0.4in 0.48in;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
         box-sizing: border-box;
       }
@@ -108,11 +108,11 @@
       }
     }
 
-    /* ATS-Safe Typography (Single-Column, Zero Tables/Graphics) */
+    /* Clean Single-Column Resume Typography */
     .resume-sheet {
       font-family: "Calibri", "Carlito", "Segoe UI", Arial, Helvetica, sans-serif;
       color: #111827;
-      font-size: 9pt;
+      font-size: 9.05pt;
       line-height: 1.21;
     }
     .resume-sheet a {
@@ -124,25 +124,25 @@
     }
     header.r-header {
       text-align: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     h1.r-name {
       margin: 0;
-      font-size: 17.5pt;
+      font-size: 18pt;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: #000000;
     }
     .r-role {
-      margin: 1px 0 3px 0;
-      font-size: 9.3pt;
+      margin: 2px 0 3px 0;
+      font-size: 9.5pt;
       font-weight: 600;
       color: #1f2937;
     }
     .r-contact {
       margin: 0;
-      font-size: 8.1pt;
+      font-size: 8.2pt;
       color: #111827;
       white-space: nowrap;
     }
@@ -155,9 +155,9 @@
       margin-top: 6px;
     }
     h2.r-heading {
-      margin: 0 0 3px 0;
+      margin: 0 0 3.5px 0;
       padding-bottom: 1.5px;
-      font-size: 10pt;
+      font-size: 10.2pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -166,7 +166,7 @@
     }
 
     .entry {
-      margin-bottom: 4.5px;
+      margin-bottom: 5.5px;
     }
     .entry-top {
       display: flex;
@@ -176,16 +176,16 @@
     }
     .entry-title {
       font-weight: 700;
-      font-size: 9.3pt;
+      font-size: 9.6pt;
       color: #000000;
     }
     .entry-title a {
       color: #1d4ed8;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.6pt;
     }
     .entry-meta {
-      font-size: 8.6pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: #1f2937;
       white-space: nowrap;
@@ -194,25 +194,20 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 8.8pt;
+      font-size: 9pt;
       font-style: italic;
       color: #374151;
-      margin-bottom: 1.5px;
-    }
-    .tech-line {
-      font-size: 8.6pt;
-      color: #1f2937;
-      margin: 1px 0 2px 0;
+      margin-bottom: 2px;
     }
     ul.r-list {
-      margin: 1.5px 0 0 0;
-      padding-left: 15px;
+      margin: 2px 0 0 0;
+      padding-left: 16px;
     }
     ul.r-list li {
-      margin-bottom: 1.5px;
+      margin-bottom: 2px;
     }
     .skills-block p {
-      margin: 1.2px 0;
+      margin: 1.8px 0;
     }
     .toast {
       position: fixed;
@@ -236,12 +231,12 @@
   <div class="no-print-bar">
     <div class="bar-left">
       <a href="index.html" class="btn">← Back to Portfolio</a>
-      <span class="ats-badge">ATS-Optimized • Single-Column • 1 Page</span>
+      <span class="role-badge">Jeevan Reddy T • SDE Resume</span>
     </div>
     <div class="bar-actions">
-      <button class="btn" onclick="copyPlainText()">Copy Plain Text (ATS Check)</button>
+      <button class="btn" onclick="copyPlainText()">Copy Plain Text</button>
       <a href="resume/Jeevan_Reddy_T_Resume.tex" download class="btn">Download .TEX</a>
-      <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download class="btn btn-primary">Download PDF</a>
+      <a href="resume/Jeevan_Reddy_T_Resume.pdf" download class="btn btn-primary">Download PDF</a>
       <button class="btn" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
@@ -263,7 +258,7 @@
     <section class="r-section">
       <h2 class="r-heading">Summary</h2>
       <p style="margin: 2px 0;">
-        Computer Science undergraduate (IIIT Gwalior, Class of 2027) specializing in scalable backend services, distributed systems, data engineering, and full-stack web platforms. Proven track record shipping production-grade FastAPI/React applications, processing 6.36M+ records via Kafka and PySpark, contributing upstream pull requests to Microsoft PyRIT and Checkstyle, and solving 200+ DSA problems with an 80%+ acceptance rate.
+        Computer Science undergraduate (IIIT Gwalior, Class of 2027) and WorldQuant BRAIN Research Consultant specializing in scalable backend services, distributed data pipelines, quantitative modeling, and full-stack platforms. Experienced shipping FastAPI/React applications, processing 6.36M+ transactions with Kafka and PySpark, contributing upstream pull requests to Microsoft PyRIT and Checkstyle, and solving 200+ DSA problems with an 80%+ acceptance rate.
       </p>
     </section>
 
@@ -278,9 +273,23 @@
           <span>Bachelor of Technology (B.Tech) in Computer Science and Engineering</span>
           <span>Gwalior, Madhya Pradesh, India</span>
         </div>
-        <p style="margin: 1px 0 0 0; font-size: 9.1pt;">
+        <p style="margin: 1px 0 0 0; font-size: 9pt;">
           <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (C++), Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Distributed Systems.
         </p>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-heading">Experience</h2>
+      <div class="entry" style="margin-bottom: 3px;">
+        <div class="entry-top">
+          <span class="entry-title">WorldQuant BRAIN — Research Consultant</span>
+          <span class="entry-meta">2025 – Present · Remote</span>
+        </div>
+        <ul class="r-list">
+          <li>Formulated, implemented, and backtested quantitative alpha signals across historical market datasets using statistical feature engineering and vectorized simulation pipelines.</li>
+          <li>Evaluated out-of-sample risk-adjusted performance (Sharpe ratio, turnover, drawdown, and signal correlation) to iteratively refine robust quantitative models under production constraints.</li>
+        </ul>
       </div>
     </section>
 
@@ -291,12 +300,12 @@
         <p><strong>Backend &amp; Distributed Systems:</strong> FastAPI, Node.js, Express.js, RESTful APIs, WebSockets, Apache Kafka, PySpark, Hyperledger Fabric</p>
         <p><strong>Frontend &amp; Web:</strong> React.js, Vite, Tailwind CSS, HTML5, CSS3, Streamlit, Ethers.js</p>
         <p><strong>Databases &amp; Storage:</strong> PostgreSQL (Supabase), MySQL, MongoDB, SQLite, Apache Parquet, IPFS</p>
-        <p><strong>ML, DevOps &amp; Testing:</strong> Docker, Git, Pytest, Playwright, XGBoost, Scikit-learn, NetworkX, Hardhat, Prometheus</p>
+        <p><strong>ML, DevOps &amp; Testing:</strong> Docker, Git, Pytest, Playwright, XGBoost, Scikit-learn, NetworkX, Prometheus</p>
       </div>
     </section>
 
     <section class="r-section">
-      <h2 class="r-heading">Software Engineering Projects</h2>
+      <h2 class="r-heading">Projects</h2>
 
       <div class="entry">
         <div class="entry-top">
@@ -341,20 +350,6 @@
           <li>Engineered a dual-mode persistence layer integrating cloud <strong>Supabase PostgreSQL</strong> with automatic non-destructive schema migrations and zero-config <strong>SQLite</strong> offline fallback, validated with modular <strong>Pytest</strong> suites.</li>
         </ul>
       </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <span class="entry-title">
-            MediChain — Decentralized Patient Record &amp; Insurance Verification DApp
-            &nbsp;<a href="https://github.com/jeevan1978/Medichain_DApp" target="_blank">[GitHub]</a>
-          </span>
-          <span class="entry-meta">Solidity, Hardhat, IPFS, React, Vite, Ethers.js</span>
-        </div>
-        <ul class="r-list">
-          <li>Built OpenZeppelin role-based <strong>Solidity</strong> smart contracts (<code>PatientRecord.sol</code>) enforcing cryptographic signature verification and stakeholder access control across Hospital, Doctor, and Insurance workflows.</li>
-          <li>Integrated decentralized off-chain storage via <strong>IPFS (Pinata)</strong> with immutable on-chain CID anchoring and a MetaMask-authenticated <strong>React + Vite</strong> frontend.</li>
-        </ul>
-      </div>
     </section>
 
     <section class="r-section">
@@ -368,7 +363,7 @@
     </section>
   </main>
 
-  <div id="toast" class="toast">Plain-text ATS resume copied to clipboard!</div>
+  <div id="toast" class="toast">Plain-text resume copied to clipboard!</div>
 
   <script>
     function copyPlainText() {

@@ -1,9 +1,9 @@
-# 🌌 Jeevan Reddy T — Software Development Engineer Portfolio & ATS Resume
+# 🌌 Jeevan Reddy T — Software Development Engineer Portfolio & Resume
 
-A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) portfolio** paired with a **single-column, ATS-optimized 1-page resume** (`resume.html` + `resume/Jeevan_Reddy_T_SDE_Resume.pdf` + Overleaf `.tex` source).
+A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) portfolio** paired with a **clean 1-page SDE resume** (`resume.html` + `resume/Jeevan_Reddy_T_Resume.pdf` + Overleaf `.tex` source).
 
 🌐 **Live Site:** https://jeevan1978.github.io/portfolio/  
-📄 **ATS Resume View:** https://jeevan1978.github.io/portfolio/resume.html
+📄 **Resume View:** https://jeevan1978.github.io/portfolio/resume.html
 
 ---
 
@@ -18,7 +18,8 @@ A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) p
   - **BookMyShow** — Multi-role ticketing architecture (MySQL + MongoDB)
   - **Huffman Lossless File Compressor** — C++ greedy Huffman tree binary compressor/decompressor
 - **Open-Source Contributions:** Upstream PRs to `microsoft/PyRIT` and `checkstyle/checkstyle`.
-- **ATS-Optimized Resume (`resume.html`):** Single-column, parser-friendly layout with direct PDF download (`resume/Jeevan_Reddy_T_SDE_Resume.pdf`), plain-text clipboard copy, and `.tex` source.
+- **Resume (`resume.html`):** Single-column, 1-page SDE resume featuring WorldQuant BRAIN Research Consultant experience, 3 flagship projects, direct PDF download (`resume/Jeevan_Reddy_T_Resume.pdf`), plain-text copy, and `.tex` source.
+- **Hobbies & Anime Battle Arena:** Showcases Cricket, Anime, Movies, and Travelling with an interactive 60fps Canvas fight simulator (*Gojo vs. Sukuna & Mahoraga*, *UI Goku vs. Jiren*, and *Sung Jin-Woo vs. Igris*).
 
 ---
 
