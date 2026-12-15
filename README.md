@@ -19,7 +19,7 @@ A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) p
   - **Huffman Lossless File Compressor** — C++ greedy Huffman tree binary compressor/decompressor
 - **Open-Source Contributions:** Upstream PRs to `microsoft/PyRIT` and `checkstyle/checkstyle`.
 - **Resume (`resume.html`):** Single-column, 1-page SDE resume featuring WorldQuant BRAIN Research Consultant experience, 3 flagship projects, direct PDF download (`resume/Jeevan_Reddy_T_Resume.pdf`), plain-text copy, and `.tex` source.
-- **Hobbies & Anime Battle Arena:** Showcases Cricket, Anime, Movies, and Travelling with an interactive 60fps Canvas fight simulator (*Gojo vs. Sukuna & Mahoraga*, *UI Goku vs. Jiren*, and *Sung Jin-Woo vs. Igris*).
+- **Hobbies & Interests:** Showcases Cricket, Anime, Movies & Cinema, and Travelling.
 
 ---
 

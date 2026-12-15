@@ -959,20 +959,20 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTOR 06: HOBBIES & ANIME BATTLE ARENA    -->
+    <!-- SECTOR 06: HOBBIES & INTERESTS             -->
     <!-- ========================================== -->
     <section id="hobbies" data-sector="SECTOR 06 // BEYOND THE CODE" class="py-24 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-10 reveal">
-          <span class="text-xs font-mono-tech uppercase tracking-widest text-rose-400">// Off-Duty Multiverse</span>
-          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Hobbies &amp; Anime Battle Arena</h2>
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-rose-400">// Beyond Engineering</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Hobbies &amp; Interests</h2>
           <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
-            Outside of distributed systems and algorithms—cricket, cinema, travelling, and legendary anime showdowns.
+            Outside of distributed systems and algorithms—cricket, anime, cinema, and travelling.
           </p>
         </div>
 
         <!-- 4 Hobby Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 reveal">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
           <div class="astral-card rounded-2xl p-5 tilt-card">
             <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-3">
               <i class="fa-solid fa-baseball-bat-ball text-lg"></i>
@@ -986,7 +986,7 @@
               <i class="fa-solid fa-fire-flame-curved text-lg"></i>
             </div>
             <h3 class="text-lg font-bold text-white mb-1">Anime</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">Sakuga fight choreography, domain clashes, and high-stakes power systems.</p>
+            <p class="text-xs text-slate-400 leading-relaxed">High-stakes story arcs, world-building, and kinetic fight choreography.</p>
           </div>
 
           <div class="astral-card rounded-2xl p-5 tilt-card">
@@ -1003,51 +1003,6 @@
             </div>
             <h3 class="text-lg font-bold text-white mb-1">Travelling</h3>
             <p class="text-xs text-slate-400 leading-relaxed">Exploring new cities, scenic mountain routes, and diverse cultures.</p>
-          </div>
-        </div>
-
-        <!-- Interactive Animated Anime Fight Canvas -->
-        <div class="astral-card rounded-3xl p-4 sm:p-6 border border-rose-500/30 reveal">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-            <div>
-              <div class="flex items-center gap-2 text-[11px] font-mono-tech uppercase tracking-widest text-rose-400">
-                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-                INTERACTIVE ANIME CLASH ENGINE · 60 FPS CANVAS
-              </div>
-              <h3 id="battle-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">
-                Gojo Satoru vs. Ryomen Sukuna &amp; Mahoraga
-              </h3>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button class="battle-tab active px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-rose-400 bg-rose-500/20 text-rose-200 transition"
-                data-match="jjk">Gojo vs Sukuna &amp; Mahoraga</button>
-              <button class="battle-tab px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-sky-400/50 transition"
-                data-match="dbs">UI Goku vs Jiren</button>
-              <button class="battle-tab px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-purple-400/50 transition"
-                data-match="solo">Jin-Woo vs Igris</button>
-            </div>
-          </div>
-
-          <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#04050c]">
-            <canvas id="battle-canvas" class="w-full h-[290px] sm:h-[360px] block"></canvas>
-
-            <!-- Live Phase Badge -->
-            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 border border-white/15 backdrop-blur-md text-[11px] font-mono-tech text-amber-300">
-              <span id="battle-phase">PHASE: INFINITY vs MALEVOLENT SHRINE</span>
-            </div>
-
-            <!-- Controls Overlay -->
-            <div class="absolute bottom-3 right-3 flex items-center gap-2">
-              <button onclick="triggerBattleUltimate()"
-                class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-400 hover:to-purple-500 text-white text-xs font-bold shadow-lg shadow-rose-500/25 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-burst"></i> Ultimate Clash
-              </button>
-              <button id="battle-play-btn" onclick="toggleBattlePlay()"
-                class="px-3 py-1.5 rounded-lg bg-black/70 border border-slate-600 hover:border-sky-400 text-slate-200 text-xs font-mono-tech transition">
-                <i class="fa-solid fa-pause"></i> Pause
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -1158,10 +1113,10 @@
     </div>
   </div>
 
-  <!-- ASTRAL RECRUITER ASSISTANT (Works 100% Client-Side) -->
-  <button id="assistant-toggle" aria-label="Open Portfolio Assistant"
+  <!-- PORTFOLIO Q&A WIDGET (Works 100% Client-Side) -->
+  <button id="assistant-toggle" aria-label="Open Portfolio Q&A"
     class="fixed bottom-5 right-5 z-50 w-13 h-13 px-4 py-3 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-xl shadow-sky-500/30 hover:scale-105 transition flex items-center gap-2 text-xs font-semibold">
-    <i class="fa-solid fa-sparkles"></i> <span class="hidden sm:inline">Ask Astral AI</span>
+    <i class="fa-solid fa-comments"></i> <span class="hidden sm:inline">Quick Q&amp;A</span>
   </button>
 
   <div id="assistant-panel"
@@ -1169,7 +1124,7 @@
     <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-display font-bold text-sm text-white">Astral Recruiter Guide</span>
+        <span class="font-display font-bold text-sm text-white">Portfolio Q&amp;A</span>
       </div>
       <button id="assistant-close" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -1754,7 +1709,7 @@
     }
 
     // =========================================================================
-    // 6. CLIENT-SIDE ASTRAL RECRUITER ASSISTANT
+    // 6. CLIENT-SIDE PORTFOLIO Q&A
     // =========================================================================
     const aToggle = document.getElementById('assistant-toggle');
     const aPanel = document.getElementById('assistant-panel');
@@ -1798,8 +1753,8 @@
       if (s.includes('resume') || s.includes('cv') || s.includes('pdf')) {
         return 'You can view the clean 1-page resume at <a href="resume.html" class="text-sky-400 underline">resume.html</a> or download the PDF <a href="resume/Jeevan_Reddy_T_Resume.pdf" download class="text-amber-300 underline">here</a>.';
       }
-      if (s.includes('hobby') || s.includes('hobbies') || s.includes('anime') || s.includes('cricket') || s.includes('gojo')) {
-        return 'Beyond engineering, Jeevan loves <strong>Cricket</strong>, <strong>Anime</strong> (check out the Gojo vs. Sukuna &amp; Mahoraga animated battle arena in the Hobbies section!), <strong>Movies</strong>, and <strong>Travelling</strong>.';
+      if (s.includes('hobby') || s.includes('hobbies') || s.includes('anime') || s.includes('cricket') || s.includes('travel') || s.includes('movie')) {
+        return 'Beyond engineering, Jeevan enjoys <strong>Cricket</strong>, <strong>Anime</strong>, <strong>Movies &amp; Cinema</strong>, and <strong>Travelling</strong>.';
       }
       if (s.includes('contact') || s.includes('email') || s.includes('hire') || s.includes('edu') || s.includes('college')) {
         return 'Jeevan Reddy T is a <strong>B.Tech CSE (2023–2027)</strong> student at <strong>ABV-IIITM Gwalior</strong>, Flipkart GRID 7.0 National Semi-Finalist, with 200+ DSA problems solved (>80% acceptance). Email: <a href="mailto:tjeevanreddy291@gmail.com" class="text-sky-400 underline">tjeevanreddy291@gmail.com</a>.';
@@ -1819,410 +1774,6 @@
       appendChat(val.replace(/</g, '&lt;'), true);
       setTimeout(() => appendChat(replyToQuery(val), false), 220);
     }
-
-    // =========================================================================
-    // 7. ANIMATED ANIME BATTLE ARENA (Gojo vs Sukuna & Mahoraga / UI Goku / Solo Leveling)
-    // =========================================================================
-    (function initBattleArena() {
-      const bCanvas = document.getElementById('battle-canvas');
-      if (!bCanvas) return;
-      const ctx = bCanvas.getContext('2d');
-      const titleEl = document.getElementById('battle-title');
-      const phaseEl = document.getElementById('battle-phase');
-      const playBtn = document.getElementById('battle-play-btn');
-
-      let currentMatch = 'jjk';
-      let battleRunning = true;
-      let inViewport = true;
-      let ultTimer = 0;
-      let shake = 0;
-      let wheelAngle = 0;
-      const particles = [];
-      const slashes = [];
-
-      const matchMeta = {
-        jjk: {
-          title: 'Gojo Satoru vs. Ryomen Sukuna & Mahoraga',
-          phases: [
-            'INFINITY BARRIER vs MALEVOLENT SHRINE',
-            'MAHORAGA WHEEL ADAPTATION · CLANK!',
-            'TECHNIQUE AMPLIFICATION: BLUE & RED',
-            'ULTIMATE CLASH: 200% HOLLOW PURPLE!'
-          ]
-        },
-        dbs: {
-          title: 'Son Goku (Ultra Instinct) vs. Jiren the Gray',
-          phases: [
-            'AUTONOMOUS ULTRA INSTINCT DODGE',
-            'JIREN FULL-POWER CRIMSON SHOCKWAVE',
-            'SILVER AURA COUNTER-BLITZ',
-            'ULTIMATE CLASH: KAMEHAMEHA vs POWER IMPACT!'
-          ]
-        },
-        solo: {
-          title: 'Sung Jin-Woo vs. Blood-Red Commander Igris',
-          phases: [
-            'SHADOW MONARCH DOMAIN · ARISE',
-            'IGRIS CRIMSON GREATSWORD TEMPEST',
-            'KASAKA DUAL-DAGGER SPEED BLITZ',
-            'ULTIMATE CLASH: RULER\'S AUTHORITY!'
-          ]
-        }
-      };
-
-      function resizeBattle() {
-        const rect = bCanvas.getBoundingClientRect();
-        bCanvas.width = Math.max(320, Math.floor(rect.width));
-        bCanvas.height = Math.max(240, Math.floor(rect.height));
-      }
-      resizeBattle();
-      window.addEventListener('resize', resizeBattle);
-
-      const obs = new IntersectionObserver((entries) => {
-        inViewport = entries[0].isIntersecting;
-      }, { threshold: 0.05 });
-      obs.observe(bCanvas);
-
-      document.querySelectorAll('.battle-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.battle-tab').forEach((t) => {
-            t.classList.remove('active', 'border-rose-400', 'bg-rose-500/20', 'text-rose-200');
-            t.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
-          });
-          tab.classList.add('active', 'border-rose-400', 'bg-rose-500/20', 'text-rose-200');
-          tab.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
-          currentMatch = tab.dataset.match;
-          titleEl.textContent = matchMeta[currentMatch].title;
-          particles.length = 0;
-          slashes.length = 0;
-          ultTimer = 0.65;
-          shake = 10;
-        });
-      });
-
-      window.triggerBattleUltimate = function () {
-        ultTimer = 2.4;
-        shake = 16;
-        for (let i = 0; i < 45; i++) spawnSpark(bCanvas.width * 0.5, bCanvas.height * 0.5, currentMatch === 'jjk' ? '#c084fc' : currentMatch === 'dbs' ? '#38bdf8' : '#a855f7');
-      };
-
-      window.toggleBattlePlay = function () {
-        battleRunning = !battleRunning;
-        playBtn.innerHTML = battleRunning
-          ? '<i class="fa-solid fa-pause"></i> Pause'
-          : '<i class="fa-solid fa-play"></i> Play';
-      };
-
-      function spawnSpark(x, y, color) {
-        const a = Math.random() * Math.PI * 2;
-        const spd = 2 + Math.random() * 7;
-        particles.push({
-          x, y,
-          vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd,
-          life: 1,
-          size: 1.5 + Math.random() * 3,
-          color
-        });
-      }
-
-      function spawnSlash(w, h, color) {
-        const x1 = w * (0.2 + Math.random() * 0.65);
-        const y1 = h * (0.15 + Math.random() * 0.65);
-        const angle = (Math.random() - 0.5) * 2.2;
-        const len = 70 + Math.random() * 140;
-        slashes.push({
-          x1: x1 - Math.cos(angle) * len * 0.5,
-          y1: y1 - Math.sin(angle) * len * 0.5,
-          x2: x1 + Math.cos(angle) * len * 0.5,
-          y2: y1 + Math.sin(angle) * len * 0.5,
-          life: 1,
-          color
-        });
-      }
-
-      function drawFighter(x, y, auraColor, eyeColor, facingRight, scale, t, tag) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(facingRight ? scale : -scale, scale);
-
-        // Energy Aura Flames
-        for (let i = 0; i < 4; i++) {
-          const r = 34 + i * 10 + Math.sin(t * 7 + i) * 5;
-          const grad = ctx.createRadialGradient(0, -15, 4, 0, -15, r);
-          grad.addColorStop(0, auraColor + '66');
-          grad.addColorStop(1, 'transparent');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, -15, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Stylized Silhouette Body
-        ctx.fillStyle = '#090d1a';
-        ctx.strokeStyle = auraColor;
-        ctx.lineWidth = 1.8;
-
-        // Torso & Cape/Coat dynamic sway
-        ctx.beginPath();
-        ctx.moveTo(-14, 24);
-        ctx.lineTo(-10, -24);
-        ctx.lineTo(12, -24);
-        ctx.lineTo(18 + Math.sin(t * 6) * 4, 26);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Head
-        ctx.beginPath();
-        ctx.arc(0, -37, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Glowing Eyes
-        ctx.fillStyle = eyeColor;
-        ctx.shadowColor = eyeColor;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.ellipse(5, -38, 3.2, 1.5, -0.15, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.restore();
-
-        // Nameplate
-        ctx.fillStyle = 'rgba(226,232,240,0.85)';
-        ctx.font = 'bold 11px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(tag, x, y + 48 * scale);
-      }
-
-      function drawMahoragaWheel(x, y, angle, adaptPulse) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-        const r = 22 + adaptPulse * 6;
-        ctx.strokeStyle = '#fbbf24';
-        ctx.shadowColor = '#f59e0b';
-        ctx.shadowBlur = 14;
-        ctx.lineWidth = 2.4;
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, 0, 6, 0, Math.PI * 2);
-        ctx.stroke();
-
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(a) * 6, Math.sin(a) * 6);
-          ctx.lineTo(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7));
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7), 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#fef08a';
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      let lastTs = performance.now();
-      function renderBattle(now) {
-        requestAnimationFrame(renderBattle);
-        const dt = Math.min((now - lastTs) / 1000, 0.05);
-        lastTs = now;
-        if (!battleRunning || !inViewport) return;
-
-        const w = bCanvas.width;
-        const h = bCanvas.height;
-        const t = now * 0.001;
-
-        if (ultTimer > 0) ultTimer = Math.max(0, ultTimer - dt);
-        if (shake > 0) shake *= 0.88;
-
-        // Auto-cycle ultimate every ~9s
-        const cycle = t % 9;
-        if (cycle > 6.6 && ultTimer === 0) {
-          ultTimer = 2.1;
-          shake = 12;
-        }
-        const phaseIdx = ultTimer > 0 ? 3 : Math.floor((cycle / 6.6) * 3) % 3;
-        phaseEl.textContent = 'PHASE: ' + matchMeta[currentMatch].phases[phaseIdx];
-
-        ctx.save();
-        if (shake > 0.4) {
-          ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-        }
-
-        // Dynamic arena background gradient
-        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-        if (currentMatch === 'jjk') {
-          bgGrad.addColorStop(0, '#040818');
-          bgGrad.addColorStop(0.5, '#12071d');
-          bgGrad.addColorStop(1, '#1c050a');
-        } else if (currentMatch === 'dbs') {
-          bgGrad.addColorStop(0, '#030b1a');
-          bgGrad.addColorStop(0.5, '#09091e');
-          bgGrad.addColorStop(1, '#1d0709');
-        } else {
-          bgGrad.addColorStop(0, '#070417');
-          bgGrad.addColorStop(0.5, '#0d0622');
-          bgGrad.addColorStop(1, '#1a040e');
-        }
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Perspective combat floor grid
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
-        ctx.lineWidth = 1;
-        const horizonY = h * 0.72;
-        for (let i = -8; i <= 8; i++) {
-          ctx.beginPath();
-          ctx.moveTo(w * 0.5 + i * 24, horizonY);
-          ctx.lineTo(w * 0.5 + i * 115, h);
-          ctx.stroke();
-        }
-        for (let j = 0; j < 5; j++) {
-          const fy = horizonY + Math.pow(j / 4, 1.5) * (h - horizonY);
-          ctx.beginPath();
-          ctx.moveTo(0, fy);
-          ctx.lineTo(w, fy);
-          ctx.stroke();
-        }
-
-        // Motion dashes
-        const dash = Math.sin(t * 3.8) * (w * 0.06);
-        const leftX = w * 0.24 + dash;
-        const rightX = w * 0.76 - dash;
-        const baseY = h * 0.58 + Math.sin(t * 5) * 6;
-
-        if (currentMatch === 'jjk') {
-          // Gojo (Left)
-          drawFighter(leftX, baseY, '#38bdf8', '#7dd3fc', true, 1.05, t, 'GOJO SATORU');
-          // Gojo Blue & Red orbiting spheres
-          const bx = leftX + 42 + Math.cos(t * 5) * 18;
-          const by = baseY - 25 + Math.sin(t * 5) * 14;
-          const rx = leftX + 42 + Math.cos(t * 5 + Math.PI) * 18;
-          const ry = baseY - 25 + Math.sin(t * 5 + Math.PI) * 14;
-          ctx.fillStyle = '#38bdf8';
-          ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 18;
-          ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#f43f5e';
-          ctx.shadowColor = '#f43f5e';
-          ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.shadowBlur = 0;
-
-          // Sukuna (Right) + Mahoraga (Back Right)
-          const mahX = Math.min(w - 65, rightX + 68);
-          const mahY = baseY - 22 + Math.cos(t * 3.5) * 8;
-          drawFighter(mahX, mahY, '#f59e0b', '#fef08a', false, 1.28, t * 0.9, 'MAHORAGA');
-          wheelAngle += dt * (ultTimer > 0 ? 5.5 : 1.4);
-          drawMahoragaWheel(mahX, mahY - 76, wheelAngle, ultTimer > 0 ? 1 : 0);
-
-          drawFighter(rightX - 10, baseY + 6, '#ef4444', '#fca5a5', false, 1.05, t, 'RYOMEN SUKUNA');
-
-          if (Math.random() < 0.22) spawnSlash(w, h, '#fb7185');
-          if (Math.random() < 0.35) spawnSpark(w * 0.5, baseY - 15, Math.random() > 0.5 ? '#38bdf8' : '#ef4444');
-
-          // Hollow Purple Beam when Ultimate triggers
-          if (ultTimer > 0) {
-            const pGrad = ctx.createLinearGradient(leftX + 35, baseY - 20, rightX + 60, baseY - 20);
-            pGrad.addColorStop(0, '#c084fc');
-            pGrad.addColorStop(0.5, '#e879f9');
-            pGrad.addColorStop(1, 'rgba(168,85,247,0.1)');
-            ctx.fillStyle = pGrad;
-            ctx.shadowColor = '#c084fc';
-            ctx.shadowBlur = 32;
-            const beamH = 26 + Math.sin(t * 28) * 9;
-            ctx.fillRect(leftX + 32, baseY - 20 - beamH / 2, w - leftX, beamH);
-            ctx.beginPath();
-            ctx.arc(leftX + 36, baseY - 20, 24 + Math.sin(t * 25) * 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#f5d0fe';
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          }
-        } else if (currentMatch === 'dbs') {
-          drawFighter(leftX, baseY, '#bae6fd', '#e0f2fe', true, 1.08, t * 1.4, 'GOKU (UI)');
-          drawFighter(rightX, baseY, '#ef4444', '#fca5a5', false, 1.18, t * 1.2, 'JIREN');
-          if (Math.random() < 0.4) spawnSpark(w * 0.5, baseY - 18, Math.random() > 0.5 ? '#bae6fd' : '#ef4444');
-
-          // Beam Clash in center
-          const clashX = w * 0.5 + Math.sin(t * 9) * 18;
-          ctx.lineWidth = ultTimer > 0 ? 22 : 9;
-          ctx.strokeStyle = '#38bdf8';
-          ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 20;
-          ctx.beginPath(); ctx.moveTo(leftX + 20, baseY - 18); ctx.lineTo(clashX, baseY - 18); ctx.stroke();
-
-          ctx.strokeStyle = '#ef4444';
-          ctx.shadowColor = '#ef4444';
-          ctx.beginPath(); ctx.moveTo(rightX - 20, baseY - 18); ctx.lineTo(clashX, baseY - 18); ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(clashX, baseY - 18, (ultTimer > 0 ? 24 : 12) + Math.sin(t * 20) * 3, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        } else {
-          // Solo Leveling
-          drawFighter(leftX, baseY, '#a855f7', '#c084fc', true, 1.08, t * 1.3, 'SUNG JIN-WOO');
-          drawFighter(rightX, baseY, '#e11d48', '#fb7185', false, 1.15, t * 1.1, 'IGRIS');
-          if (Math.random() < 0.35) spawnSlash(w, h, Math.random() > 0.4 ? '#a855f7' : '#fb7185');
-          if (Math.random() < 0.45) spawnSpark(w * (0.15 + Math.random() * 0.7), h * 0.75, '#7e22ce');
-          if (ultTimer > 0) {
-            ctx.fillStyle = 'rgba(168, 85, 247, 0.22)';
-            ctx.fillRect(0, 0, w, h);
-            ctx.font = 'bold 28px "Space Grotesk", sans-serif';
-            ctx.fillStyle = 'rgba(216, 180, 254, 0.8)';
-            ctx.textAlign = 'center';
-            ctx.fillText('A R I S E', w * 0.5, h * 0.26);
-          }
-        }
-
-        // Draw active slashes
-        for (let i = slashes.length - 1; i >= 0; i--) {
-          const sl = slashes[i];
-          sl.life -= dt * 3.5;
-          if (sl.life <= 0) {
-            slashes.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = sl.life;
-          ctx.strokeStyle = sl.color;
-          ctx.shadowColor = sl.color;
-          ctx.shadowBlur = 12;
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.moveTo(sl.x1, sl.y1);
-          ctx.lineTo(sl.x2, sl.y2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Draw active sparks
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.life -= dt * 1.8;
-          if (p.life <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = p.life;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        ctx.restore();
-      }
-      requestAnimationFrame(renderBattle);
-    })();
   </script>
 </body>
 
