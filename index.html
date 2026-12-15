@@ -1,16 +1,1687 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeevan Reddy T | Portfolio</title>
-    <!-- Simple redirect so 127.0.0.1:5500 shows the site -->
-    <meta http-equiv="refresh" content="0; url=main.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeevan Reddy T | Software Development Engineer — Multiverse Portfolio</title>
+  <meta name="description"
+    content="Portfolio and ATS-optimized SDE resume of Jeevan Reddy T (IIIT Gwalior) — Distributed Systems, Backend Engineering, Kafka, FastAPI, C++, Python, and Full-Stack Development." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Three.js for Real-Time 3D Multiverse Space Flight -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #03040b;
+      --accent-cyan: #38bdf8;
+      --accent-gold: #f59e0b;
+      --accent-violet: #a855f7;
+      --accent-emerald: #10b981;
+      --glass-bg: rgba(8, 12, 28, 0.58);
+      --glass-border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Full-Viewport 3D WebGL Canvas */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle radial vignette for text legibility over space */
+    .cosmos-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(3, 4, 11, 0.12) 0%, rgba(3, 4, 11, 0.72) 100%);
+    }
+
+    main,
+    nav,
+    footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Glassmorphic Kinetic Cards */
+    .astral-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .astral-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 45px -15px rgba(56, 189, 248, 0.25),
+        0 0 25px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Doctor Strange Mandala SVG Ring in Hero */
+    @keyframes spin-cw {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes spin-ccw {
+      from {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+    }
+
+    .mandala-ring-cw {
+      animation: spin-cw 38s linear infinite;
+    }
+
+    .mandala-ring-ccw {
+      animation: spin-ccw 26s linear infinite;
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Kinetic Glow Text */
+    .cosmic-gradient-text {
+      background: linear-gradient(120deg, #f8fafc 10%, #38bdf8 48%, #f59e0b 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #03040b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #38bdf8, #8b5cf6);
+      border-radius: 99px;
+    }
+
+    /* Portal Flash Transition Overlay when jumping sectors */
+    #warp-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.38), rgba(245, 158, 11, 0.16), transparent 72%);
+      transition: opacity 0.35s ease-out;
+    }
+
+    #warp-flash.active {
+      opacity: 1;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 4, 12, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(3, 4, 11, 0.96);
+      backdrop-filter: blur(18px);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Assistant Panel */
+    .assistant-panel {
+      transform: scale(0.9) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom right;
+    }
+    .assistant-panel.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
 </head>
-<body>
-    <p style="color:#ccc; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
-        Redirecting to portfolio...
-        If you are not redirected, <a href="main.html">click here</a>.
-    </p>
+
+<body class="selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Real-Time 3D Multiverse WebGL Canvas -->
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="cosmos-vignette"></div>
+  <div id="warp-flash"></div>
+
+  <!-- TOP NAVIGATION -->
+  <nav id="navbar"
+    class="fixed top-0 left-0 w-full z-50 border-b border-slate-800/70 bg-[#03040b]/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span
+          class="w-8 h-8 rounded-full border border-amber-400/70 flex items-center justify-center text-amber-400 text-xs font-mono-tech font-bold group-hover:shadow-[0_0_15px_rgba(245,158,11,0.6)] transition">
+          JR
+        </span>
+        <span class="font-display font-bold tracking-wide text-slate-100 text-sm sm:text-base">
+          JEEVAN REDDY T <span class="hidden sm:inline text-sky-400 font-mono-tech text-xs">// SDE</span>
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#about" class="hover:text-sky-400 transition">Profile</a>
+        <a href="#skills" class="hover:text-sky-400 transition">Stack</a>
+        <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
+        <a href="#experience" class="hover:text-sky-400 transition">Open Source &amp; Honors</a>
+        <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2.5">
+        <a href="resume.html"
+          class="px-3.5 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-lines"></i> ATS Resume
+        </a>
+        <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download
+          class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/20 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i> PDF
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" aria-label="Toggle Menu"
+        class="lg:hidden text-slate-200 hover:text-sky-400 text-xl p-1">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer flex flex-col items-center justify-center gap-6 lg:hidden">
+    <button id="close-drawer" aria-label="Close Menu"
+      class="absolute top-5 right-6 text-slate-300 text-2xl hover:text-white">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="#about" class="drawer-link font-display text-2xl text-slate-100 hover:text-sky-400">Profile</a>
+    <a href="#skills" class="drawer-link font-display text-2xl text-slate-100 hover:text-sky-400">Tech Stack</a>
+    <a href="#projects" class="drawer-link font-display text-2xl text-slate-100 hover:text-sky-400">Projects</a>
+    <a href="#experience" class="drawer-link font-display text-2xl text-slate-100 hover:text-sky-400">Open Source &amp; Honors</a>
+    <a href="#contact" class="drawer-link font-display text-2xl text-slate-100 hover:text-sky-400">Contact</a>
+    <div class="flex gap-3 mt-4">
+      <a href="resume.html" class="px-5 py-2.5 rounded-lg border border-sky-500/60 bg-sky-500/15 text-sky-300 text-sm font-semibold">
+        ATS Resume
+      </a>
+      <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download
+        class="px-5 py-2.5 rounded-lg bg-sky-500 text-slate-950 text-sm font-bold">
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <!-- FLOATING COSMIC TELEMETRY HUD (Bottom Left) -->
+  <div
+    class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-3 px-3.5 py-2 rounded-xl border border-slate-700/70 bg-[#050816]/80 backdrop-blur-xl shadow-2xl">
+    <div>
+      <div class="flex items-center gap-2 text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="hud-sector">SECTOR 01 // EVENT HORIZON</span>
+      </div>
+      <div class="text-[11px] font-mono-tech text-sky-400 mt-0.5">
+        WARP VELOCITY: <span id="hud-speed">0.18c</span>
+      </div>
+    </div>
+    <div class="h-7 w-px bg-slate-700/70"></div>
+    <button id="autopilot-btn" title="Auto-fly through every space dimension"
+      class="px-2.5 py-1.5 rounded-lg border border-amber-400/50 bg-amber-400/10 hover:bg-amber-400/20 text-amber-300 text-[11px] font-mono-tech font-semibold transition flex items-center gap-1.5">
+      <i class="fa-solid fa-rocket"></i> <span id="autopilot-label">Cosmic Tour</span>
+    </button>
+    <button id="hyperwarp-btn" title="Toggle relativistic warp speed"
+      class="px-2.5 py-1.5 rounded-lg border border-sky-400/40 bg-sky-400/10 hover:bg-sky-400/20 text-sky-300 text-[11px] font-mono-tech font-semibold transition flex items-center gap-1.5">
+      <i class="fa-solid fa-bolt"></i> <span id="hyperwarp-label">Warp</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- ========================================== -->
+    <!-- SECTOR 01: EVENT HORIZON (HERO)            -->
+    <!-- ========================================== -->
+    <section id="hero" data-sector="SECTOR 01 // EVENT HORIZON"
+      class="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
+
+      <!-- Astral Mandala Portal Backdrop -->
+      <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] md:w-[740px] md:h-[740px] opacity-35">
+        <svg class="mandala-ring-cw absolute top-1/2 left-1/2 w-full h-full" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="192" stroke="url(#gradGold)" stroke-width="1" stroke-dasharray="8 6" />
+          <circle cx="200" cy="200" r="168" stroke="url(#gradCyan)" stroke-width="0.9" />
+          <polygon points="200,18 358,109 358,291 200,382 42,291 42,109" stroke="rgba(245,158,11,0.45)" stroke-width="0.8" />
+          <rect x="75" y="75" width="250" height="250" stroke="rgba(56,189,248,0.35)" stroke-width="0.8" />
+          <defs>
+            <linearGradient id="gradGold" x1="0" y1="0" x2="400" y2="400">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+            <linearGradient id="gradCyan" x1="400" y1="0" x2="0" y2="400">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="mandala-ring-ccw absolute top-1/2 left-1/2 w-[72%] h-[72%]" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="185" stroke="rgba(168,85,247,0.5)" stroke-width="1" stroke-dasharray="3 9" />
+          <rect x="85" y="85" width="230" height="230" transform="rotate(45 200 200)" stroke="rgba(245,158,11,0.5)" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-400/35 bg-sky-500/10 backdrop-blur-md text-sky-300 text-xs font-mono-tech tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          ABV-IIITM Gwalior · B.Tech CSE '27 · Open to SDE Roles
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.08] mb-5">
+          <span class="text-white block">Jeevan Reddy T</span>
+          <span class="cosmic-gradient-text block mt-1 text-3xl sm:text-5xl md:text-6xl">
+            Software Development Engineer
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
+          Architecting high-throughput distributed systems, real-time Kafka &amp; PySpark pipelines, fault-tolerant FastAPI backends, and full-stack web platforms.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+          <a href="#projects"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> Explore SDE Projects
+          </a>
+          <a href="resume.html"
+            class="px-6 py-3 rounded-xl border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 font-semibold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-file-contract"></i> View ATS Resume
+          </a>
+          <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download
+            class="px-6 py-3 rounded-xl border border-slate-600/80 bg-slate-900/60 hover:border-sky-400 text-slate-200 font-semibold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-download text-sky-400"></i> Download PDF
+          </a>
+          <button onclick="startCosmicTour()"
+            class="px-5 py-3 rounded-xl border border-purple-400/50 bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 font-semibold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> Launch Space Tour
+          </button>
+        </div>
+
+        <!-- Engineering Proof Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 max-w-3xl mx-auto">
+          <div class="astral-card rounded-xl p-3.5 text-left">
+            <div class="text-xl sm:text-2xl font-display font-bold text-sky-400">6.36M+</div>
+            <div class="text-xs text-slate-400 mt-0.5">Transactions scored in Fintrace AML pipeline</div>
+          </div>
+          <div class="astral-card rounded-xl p-3.5 text-left">
+            <div class="text-xl sm:text-2xl font-display font-bold text-amber-400">1,420 TPS</div>
+            <div class="text-xs text-slate-400 mt-0.5">Sharded BFT throughput (3.8× speedup)</div>
+          </div>
+          <div class="astral-card rounded-xl p-3.5 text-left">
+            <div class="text-xl sm:text-2xl font-display font-bold text-emerald-400">200+ DSA</div>
+            <div class="text-xs text-slate-400 mt-0.5">80%+ LeetCode acceptance rate</div>
+          </div>
+          <div class="astral-card rounded-xl p-3.5 text-left">
+            <div class="text-xl sm:text-2xl font-display font-bold text-purple-400">OSS PRs</div>
+            <div class="text-xs text-slate-400 mt-0.5">Microsoft PyRIT &amp; Checkstyle contributor</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" aria-label="Scroll to Profile"
+        class="absolute bottom-7 left-1/2 -translate-x-1/2 text-sky-400/80 hover:text-amber-400 transition animate-bounce">
+        <i class="fa-solid fa-angles-down text-xl"></i>
+      </a>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTOR 02: ORBITAL TELEMETRY (PROFILE)     -->
+    <!-- ========================================== -->
+    <section id="about" data-sector="SECTOR 02 // ORBITAL TELEMETRY" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="astral-card rounded-2xl p-6 sm:p-10 reveal">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <!-- Profile Portrait inside Astral Frame -->
+            <div class="md:col-span-4 flex justify-center">
+              <div class="relative w-52 h-64 sm:w-60 sm:h-72">
+                <div
+                  class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-sky-500 via-purple-500 to-amber-400 opacity-50 blur-md">
+                </div>
+                <div
+                  class="relative w-full h-full rounded-2xl overflow-hidden border border-sky-400/50 bg-slate-900 shadow-2xl">
+                  <img src="jeevan_passport size photo.png" alt="Jeevan Reddy T"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Jeevan+Reddy+T&background=0f172a&color=38bdf8&size=320'" />
+                </div>
+                <div
+                  class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#060b1d] border border-sky-400/50 text-[11px] font-mono-tech text-sky-300 whitespace-nowrap shadow-lg">
+                  IIIT GWALIOR · CSE '27
+                </div>
+              </div>
+            </div>
+
+            <!-- Engineering Profile -->
+            <div class="md:col-span-8">
+              <div class="text-xs font-mono-tech uppercase tracking-widest text-sky-400 mb-2">
+                // Engineering Profile
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Building Resilient Systems That Scale Across Dimensions
+              </h2>
+              <p class="text-slate-300 leading-relaxed mb-4">
+                I am a B.Tech Computer Science and Engineering undergraduate at <strong class="text-white">ABV-IIITM Gwalior</strong> focused on <strong class="text-sky-300">Software Development Engineering (SDE)</strong>, backend architecture, distributed data pipelines, and applied machine intelligence.
+              </p>
+              <p class="text-slate-400 leading-relaxed mb-6">
+                Whether designing real-time Kafka + PySpark streaming systems for financial fraud detection, implementing sharded Byzantine Fault Tolerant consensus engines, or shipping upstream open-source fixes to <strong class="text-slate-200">Microsoft PyRIT</strong> and <strong class="text-slate-200">Checkstyle</strong>, I prioritize clean abstractions, measurable latency/throughput gains, and automated test coverage.
+              </p>
+
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-mono-tech">
+                  Backend &amp; APIs (FastAPI / Node.js)
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-400/30 text-purple-300 text-xs font-mono-tech">
+                  Distributed Systems (Kafka / Spark / BFT)
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-mono-tech">
+                  C++ &amp; Algorithmic Problem Solving
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-mono-tech">
+                  Full-Stack (React / TypeScript / SQL)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTOR 03: GRAVITY FORGE (TECH STACK)      -->
+    <!-- ========================================== -->
+    <section id="skills" data-sector="SECTOR 03 // GRAVITY FORGE" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-purple-400">// Technical Core</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Engineering Arsenal</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
+            Production languages, distributed infrastructure, storage engines, and testing frameworks used across shipped repositories.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <!-- Languages -->
+          <div class="astral-card rounded-2xl p-6 tilt-card">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 mb-4">
+              <i class="fa-solid fa-code text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">C++</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Java</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">SQL</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">TypeScript</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">JavaScript</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">C</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Solidity</span>
+            </div>
+          </div>
+
+          <!-- Backend & Distributed -->
+          <div class="astral-card rounded-2xl p-6 tilt-card">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-purple-400 mb-4">
+              <i class="fa-solid fa-network-wired text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Backend &amp; Distributed</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">FastAPI</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Node.js</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Express.js</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Apache Kafka</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">PySpark</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">WebSockets</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">REST APIs</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Hyperledger Fabric</span>
+            </div>
+          </div>
+
+          <!-- Databases & Infra -->
+          <div class="astral-card rounded-2xl p-6 tilt-card">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 mb-4">
+              <i class="fa-solid fa-database text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Databases &amp; Infra</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Supabase</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">MySQL</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">MongoDB</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">SQLite</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Docker</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Parquet</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">IPFS</span>
+            </div>
+          </div>
+
+          <!-- Frontend, ML & Testing -->
+          <div class="astral-card rounded-2xl p-6 tilt-card">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-4">
+              <i class="fa-solid fa-flask-vial text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Frontend, ML &amp; QA</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">React.js</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Tailwind</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">XGBoost</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Scikit-learn</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">NetworkX</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Pytest</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Playwright</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700 text-xs font-mono-tech text-slate-200">Prometheus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CS Fundamentals Strip -->
+        <div class="mt-6 astral-card rounded-xl p-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-mono-tech text-slate-300 reveal">
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Data Structures &amp; Algorithms</span>
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Object-Oriented Programming</span>
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Database Management Systems</span>
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Operating Systems</span>
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Computer Networks</span>
+          <span><i class="fa-solid fa-check text-sky-400 mr-1.5"></i>Distributed Consensus</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTOR 04: MULTIVERSE CONSTRUCTS (PROJECTS)-->
+    <!-- ========================================== -->
+    <section id="projects" data-sector="SECTOR 04 // MULTIVERSE CONSTRUCTS" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-400">// Selected GitHub Repositories</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Featured SDE Projects</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
+            Curated from <a href="https://github.com/jeevan1978" target="_blank" class="text-sky-400 hover:underline">github.com/jeevan1978</a> — engineered with measurable performance, clean APIs, and automated testing.
+          </p>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap justify-center gap-2 mt-6">
+            <button class="filter-btn active px-4 py-1.5 rounded-full text-xs font-mono-tech border border-sky-400 bg-sky-500/20 text-sky-200 transition"
+              data-filter="all">All Constructs (6)</button>
+            <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono-tech border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 transition"
+              data-filter="distributed">Distributed &amp; Backend</button>
+            <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono-tech border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 transition"
+              data-filter="fullstack">Full-Stack &amp; Web3</button>
+            <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono-tech border border-slate-700 bg-slate-900/60 text-slate-300 hover:border-sky-400/50 transition"
+              data-filter="systems">Systems &amp; C++</button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+          <!-- Project 1: Fintrace -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="distributed fullstack">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-mono-tech">
+                  FLAGSHIP · DISTRIBUTED AML
+                </span>
+                <a href="https://github.com/jeevan1978/Fintrace" target="_blank" aria-label="Fintrace GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Fintrace — Fraud &amp; AML Intelligence Platform</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                End-to-end financial fraud &amp; money-laundering engine scoring <strong class="text-white">6.36M+ PaySim transactions</strong> with XGBoost (<strong class="text-sky-300">0.9996 ROC-AUC</strong>, <strong class="text-sky-300">96.9% recall</strong>), NetworkX graph detectors, Kafka + PySpark streaming, Hyperledger Fabric audit logs, and a 98-test regression suite.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">FastAPI</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">Kafka</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">PySpark</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">XGBoost</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">React/TS</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">Docker</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('fintrace')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/Fintrace" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Adaptive LBDT -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="distributed systems">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-300 text-[11px] font-mono-tech">
+                  FLAGSHIP · SHARDED BFT
+                </span>
+                <a href="https://github.com/jeevan1978/Adaptive-LBDT-with-Zone-sharding" target="_blank" aria-label="Adaptive LBDT GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Adaptive LBDT with Dynamic Zone Sharding</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Parallel-chain data trading engine with autonomous geographic sharding, EC-VRF election, and <strong class="text-white">Gosig BFT ($5N-3$)</strong> consensus. Scaled across <strong class="text-purple-300">1,000+ vehicles</strong> to reach <strong class="text-purple-300">1,420 TPS</strong> (3.8× speedup) and <strong class="text-purple-300">2.48s latency</strong>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-purple-300">Python</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-purple-300">FastAPI WS</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-purple-300">EC-VRF</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-purple-300">SUMO/C++</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-purple-300">Docker</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('lbdt')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/Adaptive-LBDT-with-Zone-sharding" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Water Quality Alert System -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="distributed">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-mono-tech">
+                  TELEMETRY &amp; PERSISTENCE
+                </span>
+                <a href="https://github.com/jeevan1978/transparent-water-quality-alert-system" target="_blank" aria-label="Water Quality GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Water Quality Forecasting &amp; Alert Engine</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Modular telemetry classification &amp; multi-horizon (<strong class="text-white">+6h / +24h</strong>) forecasting platform featuring composite-key <strong class="text-cyan-300">alert deduplication</strong>, dual-mode <strong class="text-cyan-300">Supabase PostgreSQL / SQLite</strong> persistence with auto-migrations, and Pytest coverage.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-cyan-300">Python</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-cyan-300">PostgreSQL</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-cyan-300">SQLite</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-cyan-300">Scikit-learn</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-cyan-300">Pytest</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('water')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/transparent-water-quality-alert-system" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: MediChain DApp -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="fullstack">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono-tech">
+                  FULL-STACK WEB3
+                </span>
+                <a href="https://github.com/jeevan1978/Medichain_DApp" target="_blank" aria-label="MediChain GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">MediChain — Patient &amp; Insurance DApp</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Tamper-evident medical record &amp; claim verification platform using OpenZeppelin role-based <strong class="text-white">Solidity</strong> contracts (<code class="text-emerald-300">PatientRecord.sol</code>), decentralized <strong class="text-emerald-300">IPFS (Pinata)</strong> CID anchoring, and a MetaMask-integrated React + Vite UI.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-emerald-300">Solidity</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-emerald-300">Hardhat</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-emerald-300">IPFS</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-emerald-300">React</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-emerald-300">Ethers.js</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('medichain')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/Medichain_DApp" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 5: BookMyShow -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="fullstack">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-mono-tech">
+                  SYSTEM DESIGN &amp; SDLC
+                </span>
+                <a href="https://github.com/jeevan1978/BOOKMYSHOW" target="_blank" aria-label="BookMyShow GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">BookMyShow — Multi-Role Ticketing System</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Full-stack event &amp; seat-booking architecture engineered with dual-database separation (<strong class="text-white">MySQL</strong> for ACID ticket locks + <strong class="text-white">MongoDB</strong> for reviews/preferences), complete SRS, Feasibility, Design, Estimation, and Verification engineering specs.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">React.js</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">Node/Express</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">MySQL</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-sky-300">MongoDB</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('bookmyshow')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/BOOKMYSHOW" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 6: Huffman Compressor -->
+          <article class="project-card astral-card rounded-2xl p-6 flex flex-col justify-between tilt-card"
+            data-category="systems">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300 text-[11px] font-mono-tech">
+                  C++ ALGORITHMS
+                </span>
+                <a href="https://github.com/jeevan1978/FileCompressor-Huffman-Coding" target="_blank" aria-label="Huffman GitHub"
+                  class="text-slate-400 hover:text-sky-400 transition">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Huffman Lossless File Compressor</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Systems-level <strong class="text-white">C++</strong> CLI implementing greedy Huffman Tree construction, optimal variable-length prefix encoding, serialized header maps, and bit-exact binary file compression &amp; lossless decompression.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-rose-300">C++</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-rose-300">Huffman Trees</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-rose-300">Binary I/O</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800/90 text-[11px] font-mono-tech text-rose-300">CLI</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+              <button onclick="openProjectModal('huffman')"
+                class="text-xs font-mono-tech text-amber-300 hover:text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i> Architecture
+              </button>
+              <a href="https://github.com/jeevan1978/FileCompressor-Huffman-Coding" target="_blank"
+                class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                Source Code <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTOR 05: SINGULARITY PROOFS (OSS & EDU)  -->
+    <!-- ========================================== -->
+    <section id="experience" data-sector="SECTOR 05 // SINGULARITY PROOFS" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-emerald-400">// Verified Signals</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Open Source, Education &amp; Honors</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+          <!-- Open Source Contributions -->
+          <div class="astral-card rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+                <i class="fa-solid fa-code-pull-request"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">Open Source Contributions</h3>
+                <p class="text-xs text-slate-400 font-mono-tech">Upstream Pull Requests on GitHub</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <a href="https://github.com/microsoft/PyRIT/pull/5186" target="_blank"
+                class="block p-4 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-emerald-400/50 transition group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono-tech text-xs text-emerald-400 font-semibold">microsoft/PyRIT · PR #5186</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-emerald-400"></i>
+                </div>
+                <p class="text-sm text-slate-200 font-medium">FIX: Record content-filtered RealtimeTarget responses as blocked (#5185)</p>
+                <p class="text-xs text-slate-400 mt-1">Python · Microsoft AI Red Teaming Toolkit</p>
+              </a>
+
+              <div class="p-4 rounded-xl border border-slate-800 bg-slate-900/50">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono-tech text-xs text-sky-400 font-semibold">checkstyle/checkstyle · Issue #10924</span>
+                  <span class="text-[11px] font-mono-tech text-slate-400">Java AST</span>
+                </div>
+                <p class="text-sm text-slate-200 font-medium mb-2">Migrated Checkstyle static-analysis checks to Unicode code points</p>
+                <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                  <a href="https://github.com/checkstyle/checkstyle/pull/23418" target="_blank"
+                    class="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-500/20 text-sky-300 transition">PR #23418</a>
+                  <a href="https://github.com/checkstyle/checkstyle/pull/23417" target="_blank"
+                    class="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-500/20 text-sky-300 transition">PR #23417</a>
+                  <a href="https://github.com/checkstyle/checkstyle/pull/23411" target="_blank"
+                    class="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-500/20 text-sky-300 transition">PR #23411</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Achievements -->
+          <div class="space-y-6">
+            <!-- Education Card -->
+            <div class="astral-card rounded-2xl p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-white">Indian Institute of Information Technology, Gwalior</h3>
+                  <p class="text-xs text-slate-400 font-mono-tech">2023 – May 2027 · ABV-IIITM Gwalior</p>
+                </div>
+              </div>
+              <p class="text-slate-200 text-sm font-medium mb-2">B.Tech in Computer Science and Engineering</p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming (C++), Database Management Systems, Operating Systems, Computer Networks, Software Engineering.
+              </p>
+            </div>
+
+            <!-- Achievements & Credentials -->
+            <div class="astral-card rounded-2xl p-6 sm:p-8">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-400"></i> Honors &amp; Certifications
+              </h3>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <strong class="text-white">Flipkart GRID 7.0</strong> — National Semi-Finalist
+                  </div>
+                  <a href="https://drive.google.com/file/d/1ap-dt4LQjm4JqqJSze9Zhgdo2cyA26pN/view?usp=sharing"
+                    target="_blank" class="text-xs font-mono-tech text-amber-300 hover:underline shrink-0">
+                    Certificate ↗
+                  </a>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <strong class="text-white">LeetCode &amp; CP</strong> — 200+ DSA problems solved (&gt;80% acceptance)
+                  </div>
+                  <a href="https://leetcode.com/u/jeevan2006/" target="_blank"
+                    class="text-xs font-mono-tech text-sky-300 hover:underline shrink-0">
+                    Profile ↗
+                  </a>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <strong class="text-white">Cyfrin Updraft</strong> — Blockchain Basics Proficiency
+                  </div>
+                  <a href="https://updraft.cyfrin.io/courses/blockchain-basics/final/proficiency-exam" target="_blank"
+                    class="text-xs font-mono-tech text-emerald-300 hover:underline shrink-0">
+                    Verify ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTOR 06: WORMHOLE RELAY (RESUME/CONTACT) -->
+    <!-- ========================================== -->
+    <section id="contact" data-sector="SECTOR 06 // WORMHOLE RELAY" class="py-24 px-6 pb-28">
+      <div class="max-w-5xl mx-auto">
+        <div class="astral-card rounded-3xl p-8 sm:p-12 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-400">// ATS Resume &amp; Direct Contact</span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+                Ready for SDE Internships &amp; Engineering Teams
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                Looking for Software Development Engineer (Backend, Distributed Systems, Full-Stack) roles. Download my single-column, ATS-parsed 1-page PDF resume or inspect the interactive web version directly.
+              </p>
+
+              <div class="flex flex-wrap gap-3 mb-7">
+                <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download
+                  class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition flex items-center gap-2">
+                  <i class="fa-solid fa-file-pdf"></i> Download ATS PDF
+                </a>
+                <a href="resume.html"
+                  class="px-5 py-3 rounded-xl border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-semibold text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-eye"></i> Open Resume View
+                </a>
+                <a href="resume/Jeevan_Reddy_T_Resume.tex" download
+                  class="px-4 py-3 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-slate-500 text-slate-300 font-mono-tech text-xs transition flex items-center gap-2">
+                  <i class="fa-solid fa-code"></i> .TEX Source
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3.5">
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Email</div>
+                  <a href="mailto:tjeevanreddy291@gmail.com" class="text-sm text-sky-300 hover:underline truncate block">
+                    tjeevanreddy291@gmail.com
+                  </a>
+                </div>
+                <button onclick="copyEmail()" title="Copy email"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono-tech shrink-0">
+                  <i id="copy-icon" class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Phone</div>
+                <a href="tel:+918096450457" class="text-sm text-slate-200 hover:text-sky-300">+91 8096450457</a>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                <a href="https://github.com/jeevan1978" target="_blank"
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-sky-400/60 flex flex-col items-center gap-1 text-slate-300 hover:text-white transition">
+                  <i class="fa-brands fa-github text-xl"></i>
+                  <span class="text-[11px] font-mono-tech">GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/jeevan-reddy-t" target="_blank"
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-sky-400/60 flex flex-col items-center gap-1 text-slate-300 hover:text-white transition">
+                  <i class="fa-brands fa-linkedin-in text-xl"></i>
+                  <span class="text-[11px] font-mono-tech">LinkedIn</span>
+                </a>
+                <a href="https://leetcode.com/u/jeevan2006/" target="_blank"
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-amber-400/60 flex flex-col items-center gap-1 text-slate-300 hover:text-white transition">
+                  <i class="fa-solid fa-terminal text-xl"></i>
+                  <span class="text-[11px] font-mono-tech">LeetCode</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/70 bg-[#020309]/85 backdrop-blur-md py-6 px-6 text-center text-xs text-slate-500">
+    <p>&copy; 2026 Jeevan Reddy T · Software Development Engineer Portfolio · IIIT Gwalior</p>
+  </footer>
+
+  <!-- PROJECT ARCHITECTURE MODAL -->
+  <div id="project-modal" class="modal-backdrop" onclick="if(event.target===this) closeProjectModal()">
+    <div class="astral-card max-w-2xl w-full rounded-2xl p-6 sm:p-8 relative border border-sky-400/40 shadow-2xl">
+      <button onclick="closeProjectModal()" aria-label="Close modal"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-tag" class="text-xs font-mono-tech text-amber-300 uppercase mb-1"></div>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mb-3"></h3>
+      <p id="modal-summary" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+      <div class="rounded-xl bg-[#040714] border border-slate-800 p-4 mb-4">
+        <div class="text-[11px] font-mono-tech text-sky-400 uppercase mb-2">System Dataflow &amp; Highlights</div>
+        <ul id="modal-bullets" class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5"></ul>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeProjectModal()" class="px-4 py-2 rounded-lg border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">
+          Close
+        </button>
+        <a id="modal-link" href="#" target="_blank"
+          class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+          Open Repository <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASTRAL RECRUITER ASSISTANT (Works 100% Client-Side) -->
+  <button id="assistant-toggle" aria-label="Open Portfolio Assistant"
+    class="fixed bottom-5 right-5 z-50 w-13 h-13 px-4 py-3 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-xl shadow-sky-500/30 hover:scale-105 transition flex items-center gap-2 text-xs font-semibold">
+    <i class="fa-solid fa-sparkles"></i> <span class="hidden sm:inline">Ask Astral AI</span>
+  </button>
+
+  <div id="assistant-panel"
+    class="assistant-panel fixed bottom-20 right-5 z-50 w-[340px] sm:w-[370px] rounded-2xl border border-sky-400/40 bg-[#050817]/95 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col max-h-[460px]">
+    <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-display font-bold text-sm text-white">Astral Recruiter Guide</span>
+      </div>
+      <button id="assistant-close" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="assistant-messages" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm">
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200">
+        Welcome aboard! Ask me about Jeevan's <strong>SDE projects</strong>, <strong>distributed systems metrics</strong>, <strong>open-source PRs</strong>, or <strong>ATS resume</strong>.
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="askQuick('Tell me about Fintrace')"
+          class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] hover:bg-sky-500/25">Fintrace metrics?</button>
+        <button onclick="askQuick('What open source PRs has Jeevan made?')"
+          class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] hover:bg-emerald-500/25">Open source PRs?</button>
+        <button onclick="askQuick('What is his tech stack?')"
+          class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-[11px] hover:bg-purple-500/25">Tech stack?</button>
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-slate-800 flex gap-2">
+      <input id="assistant-input" type="text" placeholder="Ask about projects, skills, resume..."
+        onkeydown="if(event.key==='Enter') handleAssistantSend()"
+        class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+      <button onclick="handleAssistantSend()"
+        class="px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // =========================================================================
+    // 1. REAL-TIME 3D MULTIVERSE KINETIC SPACE ENGINE (Three.js + 2D Fallback)
+    // =========================================================================
+    (function initCosmos() {
+      const canvas = document.getElementById('cosmos-canvas');
+      const hudSector = document.getElementById('hud-sector');
+      const hudSpeed = document.getElementById('hud-speed');
+      const warpFlash = document.getElementById('warp-flash');
+
+      let hyperWarp = false;
+      let scrollProgress = 0;
+      let targetScrollProgress = 0;
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+      let mouseX = 0;
+      let mouseY = 0;
+
+      // Sector palette definitions for Doctor Strange dimension shifts
+      const sectorPalettes = [
+        { bg: 0x03040b, primary: 0x38bdf8, secondary: 0xf59e0b }, // Event Horizon (Cyan + Gold)
+        { bg: 0x030816, primary: 0x06b6d4, secondary: 0x3b82f6 }, // Orbital Telemetry
+        { bg: 0x080417, primary: 0xa855f7, secondary: 0x38bdf8 }, // Gravity Forge
+        { bg: 0x0c0608, primary: 0xf59e0b, secondary: 0x22d3ee }, // Multiverse Constructs
+        { bg: 0x020d0c, primary: 0x10b981, secondary: 0x38bdf8 }, // Singularity Proofs
+        { bg: 0x0d040c, primary: 0xfb7185, secondary: 0xf59e0b }  // Wormhole Relay
+      ];
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('scroll', () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetScrollProgress = window.scrollY / maxScroll;
+        const dy = Math.abs(window.scrollY - lastScrollY);
+        scrollVelocity = Math.min(2.5, scrollVelocity + dy * 0.008);
+        lastScrollY = window.scrollY;
+      }, { passive: true });
+
+      // Update active sector name in HUD
+      const sectors = Array.from(document.querySelectorAll('section[data-sector]'));
+      function updateSectorHud() {
+        const mid = window.innerHeight * 0.45;
+        for (const sec of sectors) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= mid && rect.bottom >= mid) {
+            if (hudSector) hudSector.textContent = sec.dataset.sector;
+            break;
+          }
+        }
+      }
+      window.addEventListener('scroll', updateSectorHud, { passive: true });
+
+      // Hyper-Warp button
+      const hyperBtn = document.getElementById('hyperwarp-btn');
+      const hyperLabel = document.getElementById('hyperwarp-label');
+      if (hyperBtn) {
+        hyperBtn.addEventListener('click', () => {
+          hyperWarp = !hyperWarp;
+          hyperLabel.textContent = hyperWarp ? 'Engaged' : 'Warp';
+          hyperBtn.classList.toggle('bg-sky-500/30', hyperWarp);
+          if (hyperWarp && warpFlash) {
+            warpFlash.classList.add('active');
+            setTimeout(() => warpFlash.classList.remove('active'), 350);
+          }
+        });
+      }
+
+      // Check Three.js availability & WebGL support
+      let renderer = null;
+      if (typeof THREE !== 'undefined') {
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        } catch (err) {
+          renderer = null;
+        }
+      }
+
+      if (!renderer) {
+        // Fallback 2D Kinetic Starfield if WebGL unavailable
+        const ctx = canvas.getContext('2d');
+        const stars = Array.from({ length: 240 }, () => ({
+          x: (Math.random() - 0.5) * 2000,
+          y: (Math.random() - 0.5) * 2000,
+          z: Math.random() * 1200 + 50
+        }));
+        function resize2d() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize2d();
+        window.addEventListener('resize', resize2d);
+        function loop2d() {
+          ctx.fillStyle = 'rgba(3, 4, 11, 0.35)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const speed = (hyperWarp ? 26 : 4) + scrollVelocity * 18;
+          scrollVelocity *= 0.92;
+          for (const s of stars) {
+            s.z -= speed;
+            if (s.z <= 10) s.z = 1200;
+            const k = 320 / s.z;
+            const px = canvas.width / 2 + s.x * k;
+            const py = canvas.height / 2 + s.y * k;
+            const size = Math.max(0.8, (1 - s.z / 1200) * 3);
+            ctx.fillStyle = '#7dd3fc';
+            ctx.beginPath();
+            ctx.arc(px, py, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(loop2d);
+        }
+        loop2d();
+        return;
+      }
+
+      // === FULL THREE.JS KINETIC SPACE + ASTRAL PORTALS ===
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x03040b, 0.0085);
+
+      const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 450);
+      camera.position.set(0, 0, 10);
+
+      // 1. Deep Starfield Particles (3,200 stars)
+      const STAR_COUNT = 3200;
+      const starGeo = new THREE.BufferGeometry();
+      const starPos = new Float32Array(STAR_COUNT * 3);
+      const starCol = new Float32Array(STAR_COUNT * 3);
+      const starPalette = [
+        new THREE.Color(0xe0f2fe),
+        new THREE.Color(0x38bdf8),
+        new THREE.Color(0xfbbf24),
+        new THREE.Color(0xc084fc),
+        new THREE.Color(0x34d399)
+      ];
+
+      const TUNNEL_DEPTH = 320;
+      for (let i = 0; i < STAR_COUNT; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 5 + Math.pow(Math.random(), 0.7) * 85;
+        starPos[i * 3] = Math.cos(angle) * radius;
+        starPos[i * 3 + 1] = Math.sin(angle) * radius;
+        starPos[i * 3 + 2] = -Math.random() * TUNNEL_DEPTH + 20;
+
+        const c = starPalette[i % starPalette.length];
+        starCol[i * 3] = c.r;
+        starCol[i * 3 + 1] = c.g;
+        starCol[i * 3 + 2] = c.b;
+      }
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+
+      const starMat = new THREE.PointsMaterial({
+        size: 0.42,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const starField = new THREE.Points(starGeo, starMat);
+      scene.add(starField);
+
+      // 2. Doctor Strange Astral Portal Gates placed along Z-axis
+      const portals = [];
+      function createAstralPortal(zPos, colorHex1, colorHex2) {
+        const group = new THREE.Group();
+        group.position.set(
+          Math.sin(zPos * 0.05) * 4,
+          Math.cos(zPos * 0.04) * 2.5,
+          zPos
+        );
+
+        // Outer glowing torus ring
+        const torusGeo = new THREE.TorusGeometry(13, 0.09, 12, 96);
+        const torusMat = new THREE.MeshBasicMaterial({
+          color: colorHex1,
+          transparent: true,
+          opacity: 0.55,
+          blending: THREE.AdditiveBlending
+        });
+        const outerRing = new THREE.Mesh(torusGeo, torusMat);
+        group.add(outerRing);
+
+        // Inner counter-rotating ring
+        const innerTorusGeo = new THREE.TorusGeometry(9.6, 0.06, 10, 72);
+        const innerMat = new THREE.MeshBasicMaterial({
+          color: colorHex2,
+          transparent: true,
+          opacity: 0.5,
+          blending: THREE.AdditiveBlending
+        });
+        const innerRing = new THREE.Mesh(innerTorusGeo, innerMat);
+        group.add(innerRing);
+
+        // Sacred-Geometry Square Wireframes (rotated 45 deg like Eldritch Mandalas)
+        const sqGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(15.5, 15.5));
+        const sqMat = new THREE.LineBasicMaterial({
+          color: colorHex2,
+          transparent: true,
+          opacity: 0.32,
+          blending: THREE.AdditiveBlending
+        });
+        const sq1 = new THREE.LineSegments(sqGeo, sqMat);
+        const sq2 = new THREE.LineSegments(sqGeo, sqMat);
+        sq2.rotation.z = Math.PI / 4;
+        group.add(sq1);
+        group.add(sq2);
+
+        // Orbital Spark Particles on ring perimeter
+        const sparkCount = 90;
+        const sparkGeo = new THREE.BufferGeometry();
+        const sparkPos = new Float32Array(sparkCount * 3);
+        for (let i = 0; i < sparkCount; i++) {
+          const a = (i / sparkCount) * Math.PI * 2;
+          const r = 13 + (Math.random() - 0.5) * 1.4;
+          sparkPos[i * 3] = Math.cos(a) * r;
+          sparkPos[i * 3 + 1] = Math.sin(a) * r;
+          sparkPos[i * 3 + 2] = (Math.random() - 0.5) * 1.2;
+        }
+        sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+        const sparkMat = new THREE.PointsMaterial({
+          color: colorHex1,
+          size: 0.25,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending
+        });
+        group.add(new THREE.Points(sparkGeo, sparkMat));
+
+        scene.add(group);
+        portals.push({ group, outerRing, innerRing, sq1, sq2, zBase: zPos });
+      }
+
+      // Place 8 Multiverse Portals along the journey
+      const portalZ = [-22, -55, -90, -125, -162, -198, -235, -272];
+      portalZ.forEach((z, idx) => {
+        const pal = sectorPalettes[idx % sectorPalettes.length];
+        createAstralPortal(z, pal.primary, pal.secondary);
+      });
+
+      // 3. Cosmic Nebula Wireframe Geodesic Rings / Asteroid Polyhedra
+      const floaters = [];
+      const icoGeo = new THREE.IcosahedronGeometry(1.1, 0);
+      for (let i = 0; i < 24; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: i % 2 === 0 ? 0x38bdf8 : 0xf59e0b,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.22
+        });
+        const mesh = new THREE.Mesh(icoGeo, mat);
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 12 + Math.random() * 28;
+        mesh.position.set(Math.cos(angle) * dist, Math.sin(angle) * dist, -Math.random() * 280);
+        mesh.scale.setScalar(0.6 + Math.random() * 1.8);
+        scene.add(mesh);
+        floaters.push(mesh);
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      const targetFogColor = new THREE.Color(0x03040b);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.getElapsedTime();
+
+        // Smooth scroll interpolation
+        scrollProgress += (targetScrollProgress - scrollProgress) * 0.075;
+        scrollVelocity *= 0.91;
+
+        // Fly camera forward through Z-tunnel based on scroll + ambient drift
+        const baseZ = 10 - scrollProgress * 245;
+        const driftX = Math.sin(t * 0.35) * 1.8 + mouseX * 3.2;
+        const driftY = Math.cos(t * 0.28) * 1.2 - mouseY * 2.2;
+
+        camera.position.x += (driftX - camera.position.x) * 0.06;
+        camera.position.y += (driftY - camera.position.y) * 0.06;
+        camera.position.z += (baseZ - camera.position.z) * 0.09;
+
+        // Subtle kinetic camera roll like Doctor Strange multiverse flight
+        camera.rotation.z = mouseX * -0.06 + Math.sin(scrollProgress * Math.PI * 3) * 0.04;
+        camera.rotation.y = mouseX * -0.08;
+        camera.rotation.x = mouseY * 0.06;
+
+        // Dynamic FOV boost during fast scroll or hyperwarp
+        const boost = (hyperWarp ? 1.5 : 0) + scrollVelocity;
+        const targetFov = 68 + Math.min(22, boost * 10);
+        if (Math.abs(camera.fov - targetFov) > 0.1) {
+          camera.fov += (targetFov - camera.fov) * 0.08;
+          camera.updateProjectionMatrix();
+        }
+
+        // Update HUD speed readout
+        if (hudSpeed) {
+          const cVal = (0.18 + scrollVelocity * 2.4 + (hyperWarp ? 6.5 : 0)).toFixed(2);
+          hudSpeed.textContent = `${cVal}c`;
+        }
+
+        // Morph space fog color by current dimension
+        const palIdx = Math.min(sectorPalettes.length - 1, Math.floor(scrollProgress * sectorPalettes.length));
+        targetFogColor.setHex(sectorPalettes[palIdx].bg);
+        scene.fog.color.lerp(targetFogColor, 0.05);
+
+        // Stream stars endlessly toward camera
+        const starPositions = starGeo.attributes.position.array;
+        const streamSpeed = (hyperWarp ? 85 : 9) + scrollVelocity * 65;
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const iz = i * 3 + 2;
+          starPositions[iz] += streamSpeed * dt;
+          if (starPositions[iz] > camera.position.z + 18) {
+            starPositions[iz] = camera.position.z - TUNNEL_DEPTH + 10;
+          }
+        }
+        starGeo.attributes.position.needsUpdate = true;
+        starField.rotation.z += dt * (hyperWarp ? 0.18 : 0.025);
+
+        // Rotate Doctor Strange portals & recycle if behind camera
+        for (const p of portals) {
+          p.sq1.rotation.z += dt * 0.45;
+          p.sq2.rotation.z -= dt * 0.35;
+          p.outerRing.rotation.z += dt * 0.25;
+          p.innerRing.rotation.z -= dt * 0.4;
+          p.group.rotation.z = Math.sin(t * 0.4 + p.zBase) * 0.2;
+        }
+
+        // Rotate floating polyhedra
+        for (const f of floaters) {
+          f.rotation.x += dt * 0.35;
+          f.rotation.y += dt * 0.45;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+
+    // =========================================================================
+    // 2. AUTO-PILOT COSMIC TOUR
+    // =========================================================================
+    let tourActive = false;
+    let tourFrame = null;
+    const autoBtn = document.getElementById('autopilot-btn');
+    const autoLabel = document.getElementById('autopilot-label');
+
+    function stopCosmicTour() {
+      tourActive = false;
+      if (tourFrame) cancelAnimationFrame(tourFrame);
+      if (autoLabel) autoLabel.textContent = 'Cosmic Tour';
+    }
+
+    function startCosmicTour() {
+      if (tourActive) {
+        stopCosmicTour();
+        return;
+      }
+      tourActive = true;
+      if (autoLabel) autoLabel.textContent = 'Pause Tour';
+
+      function stepTour() {
+        if (!tourActive) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopCosmicTour();
+          return;
+        }
+        window.scrollBy(0, 2.2);
+        tourFrame = requestAnimationFrame(stepTour);
+      }
+      tourFrame = requestAnimationFrame(stepTour);
+    }
+
+    if (autoBtn) autoBtn.addEventListener('click', startCosmicTour);
+    window.addEventListener('wheel', () => { if (tourActive) stopCosmicTour(); }, { passive: true });
+    window.addEventListener('touchstart', () => { if (tourActive) stopCosmicTour(); }, { passive: true });
+
+    // =========================================================================
+    // 3. SCROLL REVEAL & 3D CARD TILT
+    // =========================================================================
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // =========================================================================
+    // 4. PROJECT CATEGORY FILTERS & ARCHITECTURE MODAL
+    // =========================================================================
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('active', 'border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+          b.classList.add('border-slate-700', 'bg-slate-900/60', 'text-slate-300');
+        });
+        btn.classList.add('active', 'border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+        btn.classList.remove('border-slate-700', 'bg-slate-900/60', 'text-slate-300');
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const cats = card.dataset.category || '';
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const projectDetails = {
+      fintrace: {
+        tag: 'DISTRIBUTED FRAUD & AML INTELLIGENCE PLATFORM',
+        title: 'Fintrace (FraudGuard Intelligence)',
+        summary: 'Full-stack financial fraud & anti-money-laundering analytics platform evaluated on 6.36M+ PaySim transactions (0.13% fraud imbalance).',
+        bullets: [
+          'Engineered 20 leakage-safe temporal & cumulative entity-velocity features in Pandas/Parquet & PySpark, achieving 0.9996 ROC-AUC, 0.9546 PR-AUC, and 96.9% fraud recall using XGBoost.',
+          'Implemented NetworkX graph analytics detecting high-velocity accounts, rapid successive transfers, and circular laundering rings.',
+          'Built real-time Kafka producer/consumer pipelines (with dead-letter topic recovery) + Spark Structured Streaming.',
+          'Exposed rate-limited FastAPI endpoints (/metrics Prometheus telemetry, case management, risk scoring), Hyperledger Fabric SHA-256 audit verification, React + TS SaaS UI, and a 98-test Pytest + Playwright E2E suite.'
+        ],
+        url: 'https://github.com/jeevan1978/Fintrace'
+      },
+      lbdt: {
+        tag: 'SHARDED BLOCKCHAIN & DISTRIBUTED CONSENSUS',
+        title: 'Adaptive LBDT with Dynamic Zone Sharding',
+        summary: 'Independent Python & C++ engineering implementation and research extension of the IEEE TMC 2025 Lightweight Blockchain Data Trading protocol.',
+        bullets: [
+          'Designed Dynamic Geographic Zone Sharding with autonomous shard split (Uz > 0.85) and merge (Uz < 0.20) policies.',
+          'Implemented EC-VRF (SECP256k1) leader election and 4-phase Gosig BFT consensus bounding communication to 5N - 3 (O(N)) vs PBFT quadratic overhead.',
+          'Trained a 4D telemetry ML Honesty Classifier (0.9991 AUC) modulating Gompertz reputation to isolate oscillating adversaries within 2 rounds.',
+          'Evaluated across 1,000+ vehicles and 400 RSUs via Eclipse SUMO/TraCI: achieved 1,420 TPS (3.8x speedup) and 2.48s confirmation latency (78.4% reduction vs PoW).'
+        ],
+        url: 'https://github.com/jeevan1978/Adaptive-LBDT-with-Zone-sharding'
+      },
+      water: {
+        tag: 'TELEMETRY FORECASTING & DUAL-MODE PERSISTENCE',
+        title: 'Transparent Water Quality Forecasting & Alert Platform',
+        summary: 'Modular telemetry simulation, quality classification, +6h/+24h multi-horizon forecasting, and early-warning alert system.',
+        bullets: [
+          'Built multi-output regression forecasters (+6h and +24h horizons) and quality classifiers with rule-based graceful fallback.',
+          'Implemented composite-key event deduplication (station:alert_type:severity:event_key:event_window) preventing duplicate alert storms.',
+          'Engineered dual-mode persistence: cloud Supabase PostgreSQL with automatic non-destructive schema migrations plus zero-config local SQLite fallback.',
+          'Validated across 5 dedicated Pytest modules (simulator, classifier, forecasting, alerts, persistence).'
+        ],
+        url: 'https://github.com/jeevan1978/transparent-water-quality-alert-system'
+      },
+      medichain: {
+        tag: 'ETHEREUM SMART CONTRACTS & IPFS STORAGE',
+        title: 'MediChain — Patient Record & Insurance DApp',
+        summary: 'Decentralized healthcare & insurance claim verification system ensuring tamper-proof medical record provenance.',
+        bullets: [
+          'Authored OpenZeppelin role-based Solidity smart contracts (PatientRecord.sol) separating Hospital, Doctor, and Insurance permissions.',
+          'Pinned encrypted/hashed medical documents on IPFS via Pinata, anchoring immutable Content Identifiers (CIDs) on-chain.',
+          'Built a MetaMask-integrated React + Vite + Ethers.js v6 frontend for end-to-end record signing and claim verification.'
+        ],
+        url: 'https://github.com/jeevan1978/Medichain_DApp'
+      },
+      bookmyshow: {
+        tag: 'SYSTEM ARCHITECTURE & SOFTWARE ENGINEERING',
+        title: 'BookMyShow — Multi-Role Ticketing Platform',
+        summary: 'End-to-end multi-stakeholder event booking architecture designed with full SDLC documentation.',
+        bullets: [
+          'Designed hybrid persistence using MySQL for ACID-compliant seat reservation locking and MongoDB for flexible event metadata & reviews.',
+          'Architected separate workflows for Customers, Event Organizers, Venue Admins, and System Admins.',
+          'Delivered complete Software Requirements Specification (SRS), Feasibility, Design, Estimation, and Verification engineering reports.'
+        ],
+        url: 'https://github.com/jeevan1978/BOOKMYSHOW'
+      },
+      huffman: {
+        tag: 'C++ DATA STRUCTURES & BINARY I/O',
+        title: 'Huffman Lossless File Compressor & Decompressor',
+        summary: 'Fast C++ command-line compression utility built from first principles.',
+        bullets: [
+          'Implemented frequency histogram analysis, min-heap greedy Huffman Tree construction, and optimal prefix-code generation.',
+          'Serialized both the Huffman lookup map and bit-packed payload into compact binary files for exact lossless reconstruction.'
+        ],
+        url: 'https://github.com/jeevan1978/FileCompressor-Huffman-Coding'
+      }
+    };
+
+    function openProjectModal(key) {
+      const p = projectDetails[key];
+      if (!p) return;
+      document.getElementById('modal-tag').textContent = p.tag;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-summary').textContent = p.summary;
+      const ul = document.getElementById('modal-bullets');
+      ul.innerHTML = '';
+      p.bullets.forEach((b) => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+      document.getElementById('modal-link').href = p.url;
+      document.getElementById('project-modal').classList.add('open');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 5. MOBILE DRAWER & COPY EMAIL
+    // =========================================================================
+    const drawer = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('close-drawer').addEventListener('click', () => drawer.classList.remove('open'));
+    document.querySelectorAll('.drawer-link').forEach((l) => {
+      l.addEventListener('click', () => drawer.classList.remove('open'));
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText('tjeevanreddy291@gmail.com').then(() => {
+        const icon = document.getElementById('copy-icon');
+        icon.className = 'fa-solid fa-check text-emerald-400';
+        setTimeout(() => { icon.className = 'fa-regular fa-copy'; }, 1800);
+      });
+    }
+
+    // =========================================================================
+    // 6. CLIENT-SIDE ASTRAL RECRUITER ASSISTANT
+    // =========================================================================
+    const aToggle = document.getElementById('assistant-toggle');
+    const aPanel = document.getElementById('assistant-panel');
+    const aClose = document.getElementById('assistant-close');
+    const aMessages = document.getElementById('assistant-messages');
+    const aInput = document.getElementById('assistant-input');
+
+    aToggle.addEventListener('click', () => {
+      aPanel.classList.toggle('open');
+      if (aPanel.classList.contains('open')) aInput.focus();
+    });
+    aClose.addEventListener('click', () => aPanel.classList.remove('open'));
+
+    function appendChat(html, isUser) {
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'p-2.5 rounded-xl bg-sky-500 text-slate-950 font-semibold ml-auto max-w-[85%]'
+        : 'p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 max-w-[92%]';
+      div.innerHTML = html;
+      aMessages.appendChild(div);
+      aMessages.scrollTop = aMessages.scrollHeight;
+    }
+
+    function replyToQuery(q) {
+      const s = q.toLowerCase();
+      if (s.includes('fintrace') || s.includes('fraud') || s.includes('aml') || s.includes('kafka')) {
+        return '<strong>Fintrace</strong> processes <strong>6.36M+ PaySim transactions</strong> with XGBoost (0.9996 ROC-AUC, 96.9% recall), NetworkX graph detectors, Kafka + PySpark streaming, Hyperledger Fabric audit logs, FastAPI, React/TS, and a 98-test Pytest suite.';
+      }
+      if (s.includes('lbdt') || s.includes('shard') || s.includes('bft') || s.includes('blockchain')) {
+        return '<strong>Adaptive LBDT</strong> implements dynamic geographic zone sharding, EC-VRF election, and Gosig BFT (5N-3 messages). Across 1,000+ simulated vehicles it achieved <strong>1,420 TPS</strong> (3.8x speedup) and <strong>2.48s confirmation latency</strong>.';
+      }
+      if (s.includes('open source') || s.includes('pr') || s.includes('pyrit') || s.includes('checkstyle')) {
+        return 'Jeevan contributed upstream PRs to <strong>Microsoft PyRIT</strong> (<code>#5186</code> in Python) and <strong>Checkstyle</strong> (<code>#23411, #23417, #23418</code> in Java AST Unicode code-point checks).';
+      }
+      if (s.includes('stack') || s.includes('skill') || s.includes('language') || s.includes('tech')) {
+        return '<strong>Core Stack:</strong> C++, Python, Java, SQL, TypeScript, Solidity · FastAPI, Node/Express, Apache Kafka, PySpark, React · PostgreSQL, MySQL, MongoDB, Docker, Pytest, Playwright.';
+      }
+      if (s.includes('resume') || s.includes('ats') || s.includes('pdf')) {
+        return 'You can view the single-column ATS resume at <a href="resume.html" class="text-sky-400 underline">resume.html</a> or download the 1-page PDF <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download class="text-amber-300 underline">here</a>.';
+      }
+      if (s.includes('contact') || s.includes('email') || s.includes('hire') || s.includes('edu') || s.includes('college')) {
+        return 'Jeevan Reddy T is a <strong>B.Tech CSE (2023–2027)</strong> student at <strong>ABV-IIITM Gwalior</strong>, Flipkart GRID 7.0 National Semi-Finalist, with 200+ DSA problems solved (>80% acceptance). Email: <a href="mailto:tjeevanreddy291@gmail.com" class="text-sky-400 underline">tjeevanreddy291@gmail.com</a>.';
+      }
+      return 'Jeevan specializes in <strong>Backend &amp; Distributed Systems SDE</strong> roles (FastAPI, Kafka, PySpark, C++, React, PostgreSQL). Try asking about <em>Fintrace</em>, <em>Adaptive LBDT</em>, <em>Open Source PRs</em>, or his <em>ATS Resume</em>!';
+    }
+
+    function askQuick(text) {
+      appendChat(text, true);
+      setTimeout(() => appendChat(replyToQuery(text), false), 180);
+    }
+
+    function handleAssistantSend() {
+      const val = aInput.value.trim();
+      if (!val) return;
+      aInput.value = '';
+      appendChat(val.replace(/</g, '&lt;'), true);
+      setTimeout(() => appendChat(replyToQuery(val), false), 220);
+    }
+  </script>
 </body>
+
 </html>

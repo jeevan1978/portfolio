@@ -1,0 +1,106 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[margin=0.45in]{geometry}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{JEEVAN REDDY T}} \\ \vspace{2pt}
+  \small Software Development Engineer (SDE) -- Backend, Distributed Systems \& Full-Stack \\ \vspace{2pt}
+  \small Gwalior, India \textbar\ +91 8096450457 \textbar\ \href{mailto:tjeevanreddy291@gmail.com}{tjeevanreddy291@gmail.com} \textbar\
+  \href{https://linkedin.com/in/jeevan-reddy-t}{linkedin.com/in/jeevan-reddy-t} \textbar\
+  \href{https://github.com/jeevan1978}{github.com/jeevan1978} \textbar\
+  \href{https://leetcode.com/u/jeevan2006/}{leetcode.com/u/jeevan2006}
+\end{center}
+
+\section{Summary}
+\small{Computer Science undergraduate (IIIT Gwalior, Class of 2027) specializing in scalable backend services, distributed systems, data engineering, and full-stack web platforms. Proven track record shipping production-grade FastAPI/React applications, processing 6.36M+ records via Kafka and PySpark, contributing upstream pull requests to Microsoft PyRIT and Checkstyle, and solving 200+ DSA problems with an 80\%+ acceptance rate.}
+
+\section{Education}
+\begin{itemize}[leftmargin=0in, label={}]
+  \resumeProjectHeading
+    {\textbf{Indian Institute of Information Technology (ABV-IIITM), Gwalior}}{2023 -- May 2027}
+    \vspace{2pt}
+    \small{\textit{Bachelor of Technology (B.Tech) in Computer Science and Engineering} \hfill Gwalior, MP, India} \\
+    \small{\textbf{Relevant Coursework:} Data Structures \& Algorithms, Object-Oriented Programming (C++), DBMS, Operating Systems, Computer Networks, Software Engineering, Distributed Systems.}
+\end{itemize}
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{Languages:} C++, Python, C, Java, SQL, JavaScript, TypeScript, Solidity \\
+    \textbf{Backend \& Distributed Systems:} FastAPI, Node.js, Express.js, RESTful APIs, WebSockets, Apache Kafka, PySpark, Hyperledger Fabric \\
+    \textbf{Frontend \& Web:} React.js, Vite, Tailwind CSS, HTML5, CSS3, Streamlit, Ethers.js \\
+    \textbf{Databases \& Storage:} PostgreSQL (Supabase), MySQL, MongoDB, SQLite, Apache Parquet, IPFS \\
+    \textbf{ML, DevOps \& Testing:} Docker, Git, Pytest, Playwright, XGBoost, Scikit-learn, NetworkX, Hardhat, Prometheus
+  }}
+\end{itemize}
+
+\section{Software Engineering Projects}
+\begin{itemize}[leftmargin=0in, label={}]
+  \resumeProjectHeading
+    {\textbf{Fintrace -- Distributed Financial Fraud \& AML Platform} \href{https://github.com/jeevan1978/Fintrace}{[GitHub]}}{Python, FastAPI, Kafka, PySpark, React, Docker}
+    \begin{itemize}[leftmargin=0.15in]
+      \resumeItem{Architected an end-to-end fraud and AML platform processing \textbf{6.36M+ transactions} (0.13\% fraud imbalance) across \textbf{20 leakage-safe} temporal and velocity features, achieving \textbf{0.9996 ROC-AUC}, \textbf{0.9546 PR-AUC}, and \textbf{96.9\% fraud recall} with XGBoost.}
+      \resumeItem{Engineered real-time streaming ingestion via \textbf{Apache Kafka} (dead-letter topic recovery), \textbf{PySpark} batch/streaming enrichment, and \textbf{NetworkX} graph-topology detectors for rapid-transfer and circular laundering patterns.}
+      \resumeItem{Built rate-limited \textbf{FastAPI} REST services with Prometheus \texttt{/metrics}, SHA-256 tamper-evident \textbf{Hyperledger Fabric} audit logging, a \textbf{React + TypeScript} SaaS UI, and a \textbf{98-test Pytest} + Playwright E2E regression suite.}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{Adaptive LBDT -- Sharded Blockchain Data Trading Engine} \href{https://github.com/jeevan1978/Adaptive-LBDT-with-Zone-sharding}{[GitHub]}}{Python, FastAPI, WebSockets, C++, SUMO, Docker}
+    \begin{itemize}[leftmargin=0.15in]
+      \resumeItem{Implemented and extended a dual parallel-chain data-trading protocol with \textbf{Dynamic Geographic Zone Sharding} (autonomous split/merge), \textbf{EC-VRF} leader election, and \textbf{Gosig BFT} consensus bounding complexity to \textbf{5N - 3 (O(N))}.}
+      \resumeItem{Integrated an adaptive ML honesty classifier (\textbf{0.9991 AUC}) with exponential reputation aging to isolate oscillating adversaries within 2 rounds, streamed via a live \textbf{FastAPI WebSocket} telemetry dashboard.}
+      \resumeItem{Benchmarked across \textbf{1,000+ simulated vehicles and 400 RSUs} (Eclipse SUMO / TraCI), achieving \textbf{1,420 TPS} (\textbf{3.8x throughput} vs. non-sharded baseline) and \textbf{2.48s confirmation latency} (\textbf{78.4\% reduction} vs. PoW).}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{Transparent Water Quality Forecasting \& Alert Platform} \href{https://github.com/jeevan1978/transparent-water-quality-alert-system}{[GitHub]}}{Python, PostgreSQL, SQLite, Scikit-learn, Pytest}
+    \begin{itemize}[leftmargin=0.15in]
+      \resumeItem{Built a modular telemetry classification and multi-horizon (\textbf{+6h / +24h}) forecasting engine with rule-based graceful fallback and composite-key \textbf{event deduplication} to eliminate duplicate alert storms.}
+      \resumeItem{Engineered a dual-mode persistence layer supporting cloud \textbf{Supabase PostgreSQL} with automatic non-destructive schema migrations and zero-config \textbf{SQLite} offline fallback, validated by modular \textbf{Pytest} suites.}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{MediChain -- Patient Record \& Insurance Verification DApp} \href{https://github.com/jeevan1978/Medichain_DApp}{[GitHub]}}{Solidity, Hardhat, IPFS, React, Ethers.js}
+    \begin{itemize}[leftmargin=0.15in]
+      \resumeItem{Developed OpenZeppelin role-based \textbf{Solidity} smart contracts (\texttt{PatientRecord.sol}) enforcing cryptographic signature verification and stakeholder access control across Hospital, Doctor, and Insurance workflows.}
+      \resumeItem{Integrated off-chain storage via \textbf{IPFS (Pinata)} with immutable on-chain CID anchoring and a MetaMask-authenticated \textbf{React + Vite} interface.}
+    \end{itemize}
+\end{itemize}
+
+\section{Open Source Contributions \& Achievements}
+\begin{itemize}[leftmargin=0.15in]
+  \resumeItem{\textbf{Open-Source Contributor (Microsoft PyRIT \& Checkstyle):} Authored pull requests for content-filtered \texttt{RealtimeTarget} response handling in Microsoft's AI Red Teaming toolkit (\texttt{microsoft/PyRIT\#5186}, Python) and Unicode code-point AST migrations (\texttt{checkstyle/checkstyle\#23411, \#23417, \#23418}, Java).}
+  \resumeItem{\textbf{Flipkart GRID 7.0 -- National Semi-Finalist:} Qualified for the National Semi-Finals among engineering teams nationwide in Flipkart's flagship software engineering competition.}
+  \resumeItem{\textbf{Data Structures \& Algorithms:} Solved \textbf{200+ algorithmic problems} across LeetCode and coding platforms with an \textbf{80\%+ acceptance rate} (\href{https://leetcode.com/u/jeevan2006/}{leetcode.com/u/jeevan2006}).}
+  \resumeItem{\textbf{Certification:} Blockchain Basics Proficiency Exam -- Cyfrin Updraft.}
+\end{itemize}
+
+\end{document}

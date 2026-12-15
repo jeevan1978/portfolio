@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeevan Reddy T — SDE Resume (ATS-Optimized)</title>
+  <style>
+    /* Screen-only control bar */
+    .no-print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0b0f1c;
+      border-bottom: 1px solid #1f2937;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #e5e7eb;
+    }
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .ats-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #f3f4f6;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: #1f2937;
+      border-color: #60a5fa;
+    }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* Page canvas for screen preview */
+    @media screen {
+      body {
+        margin: 0;
+        background: #111827;
+        padding-bottom: 48px;
+      }
+      .resume-sheet {
+        width: 8.5in;
+        min-height: 11in;
+        margin: 28px auto;
+        background: #ffffff;
+        padding: 0.42in 0.5in;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        box-sizing: border-box;
+      }
+    }
+
+    /* Strict Print & PDF layout */
+    @page {
+      size: letter;
+      margin: 0.32in 0.42in;
+    }
+    @media print {
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      .no-print-bar {
+        display: none !important;
+      }
+      .resume-sheet {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ATS-Safe Typography (Single-Column, Zero Tables/Graphics) */
+    .resume-sheet {
+      font-family: "Calibri", "Carlito", "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #111827;
+      font-size: 9pt;
+      line-height: 1.21;
+    }
+    .resume-sheet a {
+      color: #111827;
+      text-decoration: none;
+    }
+    .resume-sheet a:hover {
+      text-decoration: underline;
+    }
+    header.r-header {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+    h1.r-name {
+      margin: 0;
+      font-size: 17.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #000000;
+    }
+    .r-role {
+      margin: 1px 0 3px 0;
+      font-size: 9.3pt;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .r-contact {
+      margin: 0;
+      font-size: 8.1pt;
+      color: #111827;
+      white-space: nowrap;
+    }
+    .r-contact a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    section.r-section {
+      margin-top: 6px;
+    }
+    h2.r-heading {
+      margin: 0 0 3px 0;
+      padding-bottom: 1.5px;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1.2px solid #111827;
+      color: #000000;
+    }
+
+    .entry {
+      margin-bottom: 4.5px;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.3pt;
+      color: #000000;
+    }
+    .entry-title a {
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 8.4pt;
+    }
+    .entry-meta {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #374151;
+      margin-bottom: 1.5px;
+    }
+    .tech-line {
+      font-size: 8.6pt;
+      color: #1f2937;
+      margin: 1px 0 2px 0;
+    }
+    ul.r-list {
+      margin: 1.5px 0 0 0;
+      padding-left: 15px;
+    }
+    ul.r-list li {
+      margin-bottom: 1.5px;
+    }
+    .skills-block p {
+      margin: 1.2px 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #022c22;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div class="bar-left">
+      <a href="index.html" class="btn">← Back to Portfolio</a>
+      <span class="ats-badge">ATS-Optimized • Single-Column • 1 Page</span>
+    </div>
+    <div class="bar-actions">
+      <button class="btn" onclick="copyPlainText()">Copy Plain Text (ATS Check)</button>
+      <a href="resume/Jeevan_Reddy_T_Resume.tex" download class="btn">Download .TEX</a>
+      <a href="resume/Jeevan_Reddy_T_SDE_Resume.pdf" download class="btn btn-primary">Download PDF</a>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main id="resume-root" class="resume-sheet">
+    <header class="r-header">
+      <h1 class="r-name">Jeevan Reddy T</h1>
+      <p class="r-role">Software Development Engineer (SDE) — Backend, Distributed Systems &amp; Full-Stack</p>
+      <p class="r-contact">
+        Gwalior, India &nbsp;|&nbsp;
+        <a href="tel:+918096450457">+91 8096450457</a> &nbsp;|&nbsp;
+        <a href="mailto:tjeevanreddy291@gmail.com">tjeevanreddy291@gmail.com</a> &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/jeevan-reddy-t" target="_blank">linkedin.com/in/jeevan-reddy-t</a> &nbsp;|&nbsp;
+        <a href="https://github.com/jeevan1978" target="_blank">github.com/jeevan1978</a> &nbsp;|&nbsp;
+        <a href="https://leetcode.com/u/jeevan2006/" target="_blank">leetcode.com/u/jeevan2006</a>
+      </p>
+    </header>
+
+    <section class="r-section">
+      <h2 class="r-heading">Summary</h2>
+      <p style="margin: 2px 0;">
+        Computer Science undergraduate (IIIT Gwalior, Class of 2027) specializing in scalable backend services, distributed systems, data engineering, and full-stack web platforms. Proven track record shipping production-grade FastAPI/React applications, processing 6.36M+ records via Kafka and PySpark, contributing upstream pull requests to Microsoft PyRIT and Checkstyle, and solving 200+ DSA problems with an 80%+ acceptance rate.
+      </p>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-heading">Education</h2>
+      <div class="entry" style="margin-bottom: 2px;">
+        <div class="entry-top">
+          <span class="entry-title">Indian Institute of Information Technology (ABV-IIITM), Gwalior</span>
+          <span class="entry-meta">2023 – May 2027</span>
+        </div>
+        <div class="entry-sub">
+          <span>Bachelor of Technology (B.Tech) in Computer Science and Engineering</span>
+          <span>Gwalior, Madhya Pradesh, India</span>
+        </div>
+        <p style="margin: 1px 0 0 0; font-size: 9.1pt;">
+          <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (C++), Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Distributed Systems.
+        </p>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-heading">Technical Skills</h2>
+      <div class="skills-block">
+        <p><strong>Programming Languages:</strong> C++, Python, C, Java, SQL, JavaScript, TypeScript, Solidity</p>
+        <p><strong>Backend &amp; Distributed Systems:</strong> FastAPI, Node.js, Express.js, RESTful APIs, WebSockets, Apache Kafka, PySpark, Hyperledger Fabric</p>
+        <p><strong>Frontend &amp; Web:</strong> React.js, Vite, Tailwind CSS, HTML5, CSS3, Streamlit, Ethers.js</p>
+        <p><strong>Databases &amp; Storage:</strong> PostgreSQL (Supabase), MySQL, MongoDB, SQLite, Apache Parquet, IPFS</p>
+        <p><strong>ML, DevOps &amp; Testing:</strong> Docker, Git, Pytest, Playwright, XGBoost, Scikit-learn, NetworkX, Hardhat, Prometheus</p>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-heading">Software Engineering Projects</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">
+            Fintrace — Distributed Financial Fraud &amp; AML Intelligence Platform
+            &nbsp;<a href="https://github.com/jeevan1978/Fintrace" target="_blank">[GitHub]</a>
+          </span>
+          <span class="entry-meta">Python, FastAPI, Kafka, PySpark, React, Docker</span>
+        </div>
+        <ul class="r-list">
+          <li>Architected an end-to-end fraud and anti-money-laundering platform processing <strong>6.36M+ transactions</strong> (0.13% fraud imbalance) across <strong>20 leakage-safe</strong> temporal and entity-velocity features, achieving <strong>0.9996 ROC-AUC</strong>, <strong>0.9546 PR-AUC</strong>, and <strong>96.9% fraud recall</strong> with XGBoost.</li>
+          <li>Engineered real-time streaming ingestion via <strong>Apache Kafka</strong> (with dead-letter topic recovery), <strong>PySpark</strong> batch/streaming enrichment, and <strong>NetworkX</strong> graph-topology detectors for rapid-transfer and circular laundering patterns.</li>
+          <li>Built rate-limited <strong>FastAPI</strong> REST services with Prometheus <code>/metrics</code>, SHA-256 tamper-evident <strong>Hyperledger Fabric</strong> audit logging, a <strong>React + TypeScript</strong> SaaS UI, and a <strong>98-test Pytest</strong> + Playwright E2E regression suite.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">
+            Adaptive LBDT — Sharded Blockchain Data Trading &amp; Telemetry Engine
+            &nbsp;<a href="https://github.com/jeevan1978/Adaptive-LBDT-with-Zone-sharding" target="_blank">[GitHub]</a>
+          </span>
+          <span class="entry-meta">Python, FastAPI, WebSockets, C++, SUMO, Docker</span>
+        </div>
+        <ul class="r-list">
+          <li>Implemented and extended a dual parallel-chain trading protocol (Microchain/Keychain) with <strong>Dynamic Geographic Zone Sharding</strong> (autonomous shard split/merge), <strong>EC-VRF</strong> (SECP256k1) leader election, and <strong>Gosig BFT</strong> consensus bounding message complexity to <strong>5N - 3 (O(N))</strong>.</li>
+          <li>Integrated an adaptive ML honesty classifier (<strong>0.9991 AUC</strong>) with exponential reputation aging to isolate oscillating adversaries within 2 rounds, streamed via a real-time <strong>FastAPI WebSocket</strong> telemetry dashboard.</li>
+          <li>Evaluated across <strong>1,000+ simulated vehicles and 400 RSUs</strong> (Eclipse SUMO / TraCI), achieving <strong>1,420 TPS</strong> (<strong>3.8x throughput</strong> vs. non-sharded baseline) and <strong>2.48s confirmation latency</strong> (<strong>78.4% reduction</strong> vs. PoW).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">
+            Transparent Water Quality Forecasting &amp; Alert Platform
+            &nbsp;<a href="https://github.com/jeevan1978/transparent-water-quality-alert-system" target="_blank">[GitHub]</a>
+          </span>
+          <span class="entry-meta">Python, PostgreSQL, SQLite, Scikit-learn, Pytest</span>
+        </div>
+        <ul class="r-list">
+          <li>Developed a modular telemetry classification and multi-horizon (<strong>+6h / +24h</strong>) forecasting platform with rule-based graceful fallback and composite-key <strong>event deduplication</strong> to eliminate alert flooding.</li>
+          <li>Engineered a dual-mode persistence layer integrating cloud <strong>Supabase PostgreSQL</strong> with automatic non-destructive schema migrations and zero-config <strong>SQLite</strong> offline fallback, validated with modular <strong>Pytest</strong> suites.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">
+            MediChain — Decentralized Patient Record &amp; Insurance Verification DApp
+            &nbsp;<a href="https://github.com/jeevan1978/Medichain_DApp" target="_blank">[GitHub]</a>
+          </span>
+          <span class="entry-meta">Solidity, Hardhat, IPFS, React, Vite, Ethers.js</span>
+        </div>
+        <ul class="r-list">
+          <li>Built OpenZeppelin role-based <strong>Solidity</strong> smart contracts (<code>PatientRecord.sol</code>) enforcing cryptographic signature verification and stakeholder access control across Hospital, Doctor, and Insurance workflows.</li>
+          <li>Integrated decentralized off-chain storage via <strong>IPFS (Pinata)</strong> with immutable on-chain CID anchoring and a MetaMask-authenticated <strong>React + Vite</strong> frontend.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2 class="r-heading">Open Source Contributions &amp; Achievements</h2>
+      <ul class="r-list">
+        <li><strong>Open-Source Contributor (Microsoft PyRIT &amp; Checkstyle):</strong> Authored pull requests for content-filtered <code>RealtimeTarget</code> response handling in Microsoft's AI Red Teaming toolkit (<code>microsoft/PyRIT#5186</code>, Python) and Unicode code-point AST check migrations (<code>checkstyle/checkstyle#23411, #23417, #23418</code>, Java).</li>
+        <li><strong>Flipkart GRID 7.0 — National Semi-Finalist:</strong> Qualified for the National Semi-Finals among engineering teams nationwide in Flipkart's flagship software engineering competition.</li>
+        <li><strong>Data Structures &amp; Algorithms:</strong> Solved <strong>200+ algorithmic problems</strong> across LeetCode and competitive coding platforms with an <strong>80%+ acceptance rate</strong> (<code>leetcode.com/u/jeevan2006</code>).</li>
+        <li><strong>Verified Credential:</strong> Blockchain Basics Proficiency Exam — Cyfrin Updraft.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Plain-text ATS resume copied to clipboard!</div>
+
+  <script>
+    function copyPlainText() {
+      const root = document.getElementById('resume-root');
+      const text = root.innerText.replace(/\n{3,}/g, '\n\n').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2400);
+      });
+    }
+  </script>
+</body>
+</html>

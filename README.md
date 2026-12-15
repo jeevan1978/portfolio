@@ -1,64 +1,35 @@
-# 🌀 Domain Expansion – Developer Portfolio
+# 🌌 Jeevan Reddy T — Software Development Engineer Portfolio & ATS Resume
 
-A **dark, Jujutsu Kaisen–inspired developer portfolio** showcasing my skills in **Data Structures & Algorithms, Blockchain, and Competitive Programming**.  
-The site features a **cinematic intro**, an **animated hero section**, and a themed **“Shikigami” chat companion** aligned with my profile.
+A **3D Kinetic Space & Multiverse-inspired Software Development Engineer (SDE) portfolio** paired with a **single-column, ATS-optimized 1-page resume** (`resume.html` + `resume/Jeevan_Reddy_T_SDE_Resume.pdf` + Overleaf `.tex` source).
 
-🌐 **Live Site:**  
-https://jeevan1978.github.io/portfolio/
-
----
-
-## 🧾 Features
-
--  **Cinematic intro animation** with *Domain Expansion* theme  
--  **Hero section** with glitch text & animated background rings  
--  **Sorcerer Profile (About section)** with glowing framed photo  
--  **Cursed Techniques (Skills)** section  
--  **Achievements preview** linking to full LinkedIn timeline  
--  Themed **Shikigami Chat UI** (front-end only by default)  
--  **Contact & Socials**
-  - Email
-  - Phone
-  - LinkedIn
-  - GitHub
-  - LeetCode
-  - Resume link
+🌐 **Live Site:** https://jeevan1978.github.io/portfolio/  
+📄 **ATS Resume View:** https://jeevan1978.github.io/portfolio/resume.html
 
 ---
 
-## 🛠 Tech Stack
+## ✨ Highlights
 
-### Frontend
-- HTML5
-- Tailwind CSS (CDN)
-- Custom CSS animations
-
-### Icons & Fonts
-- Font Awesome
-- Google Fonts
-  - Cinzel
-  - Montserrat
-  - Nosifer
-
-### Backend (Optional)
-- Node.js
-- Express.js
-  - Static file serving
-  - Sample `/api/health` route
+- **Real-Time 3D Multiverse Space Flight (`Three.js` + 2D Fallback):** Scroll-driven Z-axis camera travel through starfields, shifting dimensional nebulae, and spinning sacred-geometry astral portals—with **Auto-Pilot Cosmic Tour** and **Hyper-Warp** modes.
+- **SDE-Focused GitHub Project Showcase:**
+  - **Fintrace** — Distributed Financial Fraud & AML Platform (6.36M+ transactions, XGBoost 0.9996 ROC-AUC, Kafka, PySpark, FastAPI, Hyperledger Fabric, React/TS, 98 Pytest tests)
+  - **Adaptive LBDT with Dynamic Zone Sharding** — Sharded BFT data trading protocol (1,420 TPS, 3.8× speedup, 2.48s confirmation latency, EC-VRF + Gosig BFT)
+  - **Transparent Water Quality Forecasting & Alert Platform** — +6h/+24h forecasting, composite-key deduplication, Supabase PostgreSQL + SQLite fallback
+  - **MediChain DApp** — Solidity + OpenZeppelin + IPFS + React/Ethers.js patient record & insurance verification
+  - **BookMyShow** — Multi-role ticketing architecture (MySQL + MongoDB)
+  - **Huffman Lossless File Compressor** — C++ greedy Huffman tree binary compressor/decompressor
+- **Open-Source Contributions:** Upstream PRs to `microsoft/PyRIT` and `checkstyle/checkstyle`.
+- **ATS-Optimized Resume (`resume.html`):** Single-column, parser-friendly layout with direct PDF download (`resume/Jeevan_Reddy_T_SDE_Resume.pdf`), plain-text clipboard copy, and `.tex` source.
 
 ---
 
-##  Running Locally
+## 🛠 Running Locally
 
-### Static (Recommended)
-For a quick preview:
-- Open `index.html` directly in your browser  
-- Or use **VS Code Live Server**
+### Static Preview
+Open `index.html` directly or serve via any static server.
 
----
-
-### With Node & Express
-
+### Node.js / Express
 ```bash
 npm install
 npm start
+```
+Open `http://localhost:3000`.

@@ -1,7 +1,7 @@
 {
-  "name": "jeevan-portfolio-domain-expansion",
-  "version": "1.0.0",
-  "description": "Personal portfolio (Domain Expansion theme) with a simple Node.js backend.",
+  "name": "jeevan-sde-multiverse-portfolio",
+  "version": "2.0.0",
+  "description": "Kinetic 3D Space Multiverse SDE Portfolio & ATS-Optimized Resume for Jeevan Reddy T.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

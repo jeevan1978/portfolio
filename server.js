@@ -9,7 +9,7 @@ app.use(express.static(path.join(__dirname)));
 
 // Simple health check / backend example route
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Domain backend is alive.' });
+  res.json({ status: 'ok', message: 'Cosmic SDE Portfolio backend is online.' });
 });
 
 // Fallback to index.html for root
